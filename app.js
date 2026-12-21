@@ -1,0 +1,242 @@
+(function(){
+var UNITS=(window.UNITS||[]).slice().sort(function(a,b){return a.id<b.id?-1:1});
+var LESSONS=[];
+UNITS.forEach(function(u,ui){u.n=ui+1;u.lessons.forEach(function(l){l.unit=u;LESSONS.push(l)})});
+var KEY='fm1-shrub-lessons-v1';
+var S={done:{},xp:0,streak:0,last:'',all:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function bumpStreak(){
+  var t=today();if(S.last===t)return;
+  var y=new Date();y.setDate(y.getDate()-1);
+  S.streak=(S.last===today(y))?S.streak+1:1;S.last=t;
+}
+function liveStreak(){var t=today(),y=new Date();y.setDate(y.getDate()-1);return(S.last===t||S.last===today(y))?S.streak:0}
+
+var app=document.getElementById('app'),scroller=document.getElementById('scroller');
+function top0(){scroller.scrollTop=0}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(s){return esc(s).replace(/\{\{([^}]+)\}\}/g,'<kbd>$1</kbd>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function unlocked(i){return S.all||i===0||!!S.done[LESSONS[i-1].id]}
+var view='path',tab='learn',run=null,confirmReset=false;
+
+/* ---------- path ---------- */
+var DX=[0,40,64,40,0,-40,-64,-40];
+function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'\u2605':'\u2606';return s}
+function renderPath(){
+  top0();
+  var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
+  var h='<div class="top"><div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>FM-1 lessons</h1><p>SHRUB firmware V2.60</p></div></div>'+
+   '<div class="chips"><span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
+   '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
+  if(tab==='learn'){
+    h+='<div class="overall"><div class="bar"><i style="width:'+Math.round(doneN/LESSONS.length*100)+'%"></i></div><span>'+doneN+' of '+LESSONS.length+' lessons</span></div>';
+    var idx=0,cur=-1;
+    for(var i=0;i<LESSONS.length;i++){if(!S.done[LESSONS[i].id]&&unlocked(i)){cur=i;break}}
+    UNITS.forEach(function(u){
+      var d=u.lessons.filter(function(l){return S.done[l.id]}).length;
+      h+='<section class="unit u-'+u.color+'"><div class="uhead"><div><small>UNIT '+u.n+(u.later?' \u00b7 WHEN YOU\u2019RE READY':'')+'</small><h2>'+esc(u.title)+'</h2><p>'+esc(u.blurb)+'</p></div><span class="ucount">'+d+'/'+u.lessons.length+'</span></div><ol class="nodes">';
+      u.lessons.forEach(function(l,li){
+        var gi=LESSONS.indexOf(l),ok=unlocked(gi),dn=S.done[l.id];
+        var st=dn?'done':(ok?(gi===cur?'cur':'open'):'lock');
+        h+='<li style="--dx:'+DX[idx%8]+'px">'+(st==='cur'?'<span class="start">START</span>':'')+
+          '<button class="node '+st+'" data-a="open" data-l="'+l.id+'" '+(ok?'':'disabled')+' aria-label="'+esc(l.title)+(ok?'':' (locked)')+'"><span class="cap">'+(ok?esc(l.icon):'<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>')+'</span></button>'+
+          '<div class="nl"><b>'+esc(l.title)+'</b><small>'+(dn?'<span class="st">'+stars(dn.stars)+'</span>':'+'+l.xp+' XP')+'</small></div></li>';
+        idx++;
+      });
+      h+='</ol></section>';
+    });
+    h+='<div class="tools"><label class="sw"><input type="checkbox" data-a="all" '+(S.all?'checked':'')+'> Unlock every lesson</label>'+
+       '<button class="ghost" data-a="reset">'+(confirmReset?'Tap again to erase progress':'Reset progress')+'</button></div>'+
+       '<p class="fine">These lessons follow the SHRUB guide at shrub.audio/guide. Try each \u201cTry it\u201d step on your own FM-1; the lessons haven\u2019t been tested against hardware.</p>';
+  } else {
+    h+='<div class="cheat"><p class="lead">Every lesson\u2019s recap in one place. Press <kbd>/</kbd> or tap the box to filter.</p><input id="flt" type="search" placeholder="Filter, e.g. drums, SEQ, save" aria-label="Filter cheat sheet">';
+    UNITS.forEach(function(u){
+      h+='<section class="csec u-'+u.color+'" data-u="1"><h3>'+esc(u.title)+'</h3>';
+      u.lessons.forEach(function(l){
+        h+='<div class="citem"><h4>'+esc(l.title)+'</h4><ul>'+l.recap.map(function(r){return'<li>'+fmt(r)+'</li>'}).join('')+'</ul></div>';
+      });
+      h+='</section>';
+    });
+    h+='</div>';
+  }
+  app.className='';
+  app.innerHTML=h;
+  var f=document.getElementById('flt');
+  if(f)f.addEventListener('input',function(){
+    var q=f.value.toLowerCase().trim();
+    [].forEach.call(app.querySelectorAll('.citem'),function(c){c.hidden=q&&c.textContent.toLowerCase().indexOf(q)<0});
+    [].forEach.call(app.querySelectorAll('.csec'),function(s){s.hidden=!s.querySelector('.citem:not([hidden])')});
+  });
+}
+
+/* ---------- lesson ---------- */
+function startLesson(id){
+  var l=LESSONS.filter(function(x){return x.id===id})[0];if(!l)return;
+  run={l:l,q:l.steps.map(function(s,i){return{s:s,n:i,re:false}}),i:0,miss:0,screen:null,st:'ready',lastScreen:null};
+  view='lesson';renderStep();
+}
+function curStep(){return run.q[run.i]}
+function renderStep(){
+  top0();
+  var it=curStep(),s=it.s,pct=Math.round(run.i/run.q.length*100);
+  if(s.screen)run.lastScreen=s.screen;
+  run.st='ready';run.sel=null;run.placed=[];run.taps=0;
+  var showPanel=(s.k==='learn'||s.k==='do'||s.k==='tap');
+  var h='<div class="lbar"><button class="x" data-a="quit" aria-label="Leave lesson">\u2715</button><div class="bar"><i style="width:'+pct+'%"></i></div><span class="ttl">'+esc(run.l.title)+'</span></div>'+
+        '<main class="lmain u-'+run.l.unit.color+'">';
+  if(showPanel)h+='<div class="panelwrap"><div id="panel"></div></div>';
+  h+='<section class="card step k-'+s.k+'">';
+  if(s.k==='learn'){
+    h+='<span class="tag">LEARN</span>'+(s.title?'<h2>'+esc(s.title)+'</h2>':'')+s.text.map(function(t){return'<p>'+fmt(t)+'</p>'}).join('');
+  } else if(s.k==='do'){
+    h+='<span class="tag do">TRY IT ON YOUR FM-1</span><p class="big">'+fmt(s.text)+'</p><div class="expect" id="expect" hidden><span>You should find</span>'+fmt(s.expect||'')+'</div>';
+  } else if(s.k==='tap'){
+    h+='<span class="tag">TAP THE PANEL</span><p class="big">'+fmt(s.q)+'</p><p class="hint">Tap the control on the picture above.</p>';
+  } else if(s.k==='quiz'){
+    run.opts=shuffle(s.opts.map(function(o,i){return{t:o,ok:i===s.a}}));
+    h+='<span class="tag">QUESTION</span><p class="big">'+fmt(s.q)+'</p><div class="opts" role="radiogroup">'+run.opts.map(function(o,i){return'<button class="opt" role="radio" aria-checked="false" data-a="opt" data-i="'+i+'">'+fmt(o.t)+'</button>'}).join('')+'</div>';
+  } else if(s.k==='order'){
+    run.pool=shuffle(s.items.map(function(t,i){return{t:t,i:i}}));
+    h+='<span class="tag">PUT IN ORDER</span><p class="big">'+fmt(s.q)+'</p><ol class="slots" id="slots"></ol><div class="pool" id="pool"></div>';
+  }
+  h+='</section></main>';
+  h+='<footer class="foot" id="foot"><div class="fb" id="fb" aria-live="polite"></div><div class="fa"><button class="ghost" id="skip" data-a="skip" hidden>Skip</button><button class="primary" id="main" data-a="main"></button></div></footer>';
+  app.className='lesson';
+  app.innerHTML=h;
+  if(showPanel){
+    Panel.mount(document.getElementById('panel'));
+    var isTap=s.k==='tap';
+    Panel.show({hl:isTap?[]:(s.hl||[]),screen:s.screen||run.lastScreen||null,tap:isTap,onTap:isTap?onTap:null});
+  }
+  if(s.k==='order')drawOrder();
+  setMain();
+  hint();
+}
+function hint(){
+  var m=document.querySelector('.lmain');if(!m)return;
+  var old=m.querySelector('.more');if(old)old.remove();
+  if(m.scrollHeight>m.clientHeight+6&&m.scrollTop<4){var d=document.createElement('div');d.className='more';d.textContent='\u25BC more below';m.appendChild(d)}
+}
+function setMain(){
+  var s=curStep().s,b=document.getElementById('main'),sk=document.getElementById('skip');
+  sk.hidden=true;b.disabled=false;b.className='primary';
+  if(run.st==='ready'){
+    if(s.k==='learn')b.textContent='Continue';
+    else if(s.k==='do'){b.textContent='I did it';sk.hidden=false}
+    else if(s.k==='tap'){b.textContent='Tap the panel';b.disabled=true}
+    else if(s.k==='quiz'){b.textContent='Check';b.disabled=run.sel===null}
+    else if(s.k==='order'){b.textContent='Check';b.disabled=run.placed.length!==s.items.length}
+  } else {b.textContent='Continue';if(run.st==='wrong')b.className='primary bad'}
+}
+function feedback(kind,title,body){
+  var f=document.getElementById('foot');f.className='foot '+kind;
+  document.getElementById('fb').innerHTML=title?'<b>'+title+'</b>'+(body?'<span>'+fmt(body)+'</span>':''):'';
+}
+function requeue(){
+  var it=curStep();run.miss++;
+  if(!it.re){run.q.push({s:it.s,n:it.n,re:true})}
+}
+function onTap(toks,el){
+  if(run.st!=='ready')return;
+  var s=curStep().s,ok=toks.some(function(t){return s.ans.indexOf(t)>=0});
+  if(ok){
+    run.st='right';Panel.mark(el,'good');feedback('right','Correct',s.why);
+    Panel.show({hl:[],tap:false,screen:run.lastScreen});Panel.mark(el,'good');
+    setMain();
+  } else {
+    run.taps++;Panel.mark(el,'bad');setTimeout(function(){el.classList.remove('bad')},700);
+    if(run.taps===1)requeue();
+    feedback('soft','Not that one','Try again.');
+    if(run.taps>=2){Panel.show({hl:s.ans,tap:true,onTap:onTap,screen:run.lastScreen});feedback('soft','Not that one','The pulsing control is the answer.')}
+  }
+}
+function drawOrder(){
+  var s=curStep().s;
+  document.getElementById('slots').innerHTML=s.items.map(function(_,i){
+    var p=run.placed[i];
+    return'<li>'+(p?'<button class="chip placed" data-a="unplace" data-i="'+i+'">'+fmt(p.t)+'</button>':'<span class="empty"></span>')+'</li>';
+  }).join('');
+  document.getElementById('pool').innerHTML=run.pool.map(function(p,i){
+    var used=run.placed.indexOf(p)>=0;
+    return'<button class="chip" data-a="place" data-i="'+i+'" '+(used?'disabled':'')+'>'+fmt(p.t)+'</button>';
+  }).join('');
+}
+function check(){
+  var it=curStep(),s=it.s;
+  if(s.k==='quiz'){
+    var ok=run.opts[run.sel].ok;
+    [].forEach.call(document.querySelectorAll('.opt'),function(b,i){b.disabled=true;if(run.opts[i].ok)b.classList.add('right');else if(i===run.sel)b.classList.add('wrong')});
+    run.st=ok?'right':'wrong';
+    if(!ok)requeue();
+    feedback(ok?'right':'wrong',ok?'Correct':'Not quite',s.why);
+  } else if(s.k==='order'){
+    var ok2=run.placed.every(function(p,i){return p.i===i});
+    run.st=ok2?'right':'wrong';
+    if(!ok2){requeue();
+      document.getElementById('slots').innerHTML=s.items.map(function(t){return'<li><span class="chip placed fixed">'+fmt(t)+'</span></li>'}).join('');
+      document.getElementById('pool').innerHTML='';
+    } else {document.querySelectorAll('.placed').forEach(function(b){b.disabled=true})}
+    feedback(ok2?'right':'wrong',ok2?'Correct':'Right order shown',s.why);
+  }
+  setMain();
+}
+function next(){
+  run.i++;
+  if(run.i>=run.q.length)return finish();
+  document.getElementById('foot').className='foot';
+  renderStep();
+}
+function finish(){
+  top0();
+  var l=run.l,starsN=run.miss===0?3:(run.miss<=2?2:1),first=!S.done[l.id];
+  var gain=first?l.xp:10;
+  S.xp+=gain;bumpStreak();
+  var prev=S.done[l.id];
+  if(!prev||starsN>prev.stars)S.done[l.id]={stars:starsN};
+  save();
+  var gi=LESSONS.indexOf(l),nxt=LESSONS[gi+1];
+  var h='<div class="finish u-'+l.unit.color+'"><div class="medal" aria-hidden="true">'+esc(l.icon)+'</div><h2>Lesson complete</h2><p class="sub">'+esc(l.title)+'</p>'+
+   '<div class="stats"><div><b>+'+gain+'</b><small>XP</small></div><div><b class="st">'+stars(starsN)+'</b><small>'+(run.miss?run.miss+' slip'+(run.miss>1?'s':''):'No slips')+'</small></div><div><b>'+liveStreak()+'</b><small>day streak</small></div></div>'+
+   '<div class="card recap"><h3>Remember</h3><ul>'+l.recap.map(function(r){return'<li>'+fmt(r)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="fa col">'+(nxt?'<button class="primary" data-a="open" data-l="'+nxt.id+'">Next: '+esc(nxt.title)+'</button>':'')+'<button class="ghost" data-a="quit">Back to path</button></div></div>';
+  app.className='';app.innerHTML=h;view='finish';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-a]');if(!t)return;
+  var a=t.getAttribute('data-a');
+  if(a==='tab'){tab=t.getAttribute('data-v');renderPath();return}
+  if(a==='open'){if(t.disabled)return;startLesson(t.getAttribute('data-l'));return}
+  if(a==='all'){S.all=t.checked;save();renderPath();return}
+  if(a==='reset'){if(!confirmReset){confirmReset=true;renderPath();setTimeout(function(){if(confirmReset){confirmReset=false;if(view==='path')renderPath()}},4000);return}
+    S={done:{},xp:0,streak:0,last:'',all:false};save();confirmReset=false;renderPath();return}
+  if(a==='quit'){view='path';run=null;renderPath();return}
+  if(!run)return;
+  var s=curStep().s;
+  if(a==='opt'&&run.st==='ready'){
+    run.sel=+t.getAttribute('data-i');
+    [].forEach.call(document.querySelectorAll('.opt'),function(b,i){b.classList.toggle('sel',i===run.sel);b.setAttribute('aria-checked',i===run.sel)});setMain();return}
+  if(a==='place'&&run.st==='ready'){run.placed.push(run.pool[+t.getAttribute('data-i')]);drawOrder();setMain();return}
+  if(a==='unplace'&&run.st==='ready'){run.placed.splice(+t.getAttribute('data-i'),1);drawOrder();setMain();return}
+  if(a==='skip'){next();return}
+  if(a==='main'){
+    if(run.st==='ready'){
+      if(s.k==='learn')return next();
+      if(s.k==='do'){run.st='right';document.getElementById('expect').hidden=false;setMain();document.getElementById('expect').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+      if(s.k==='quiz'||s.k==='order')return check();
+    } else next();
+  }
+});
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('lmain')){var o=e.target.querySelector('.more');if(o&&e.target.scrollTop>4)o.remove()}},true);
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&view==='path'&&tab==='cheat'){var f=document.getElementById('flt');if(f&&document.activeElement!==f){e.preventDefault();f.focus()}}
+  if(e.key==='Enter'&&view==='lesson'&&!/BUTTON|INPUT/.test((document.activeElement||{}).tagName||'')){var m=document.getElementById('main');if(m&&!m.disabled)m.click()}
+});
+window.addEventListener('resize',function(){if(view==='lesson'&&document.getElementById('panel')){var s=curStep().s;if(s.k!=='tap')Panel.show({hl:s.hl||[],screen:s.screen||run.lastScreen||null})}});
+renderPath();
+})();

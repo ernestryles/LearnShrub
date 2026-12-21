@@ -1,0 +1,68 @@
+(window.UNITS=window.UNITS||[]).push({
+id:'u4', title:'Drums and bass', blurb:'Beats, grooves and a 303 line', color:'p',
+lessons:[
+{id:'l11', title:'The drum machine', icon:'▮', xp:100, steps:[
+ {k:'learn', title:'12 drums on one keyboard', hl:['seq','home'], screen:{h:'DRUMS', sub:'X0X · KICK 1 · 16 STEPS', labels:['TRANS','PITCH','BEND','DECAY']},
+  text:['SHRUB has a built-in drum machine with **12 synthesized drums**. It runs alongside the synth from the same preset.',
+        'Hold {{SEQ}} and press {{HOME}} to open it. Do it again to switch between **X0X** (step grid) and **LIVE PADS** (finger drumming).']},
+ {k:'learn', title:'X0X: the keyboard becomes a grid', hl:['keys-white','keys-black'],
+  text:['In X0X the **16 white keys are steps 1\u201316** of the selected drum. The **11 black keys choose the drum**. Turn {{SELECT}} to reach the 12th.',
+        'Pressing a white key switches that step on or off.']},
+ {k:'tap', q:'Tap the key for **step 5**.', ans:['w5'], why:'White keys count left to right: step 1 is the lowest white key.'},
+ {k:'do', text:'Hold {{SEQ}} and press {{HOME}}. Select the kick with a black key and switch on **steps 1, 5, 9 and 13**.', hl:['seq','home','w1','w5','w9','w13'],
+  expect:'Press PLAY and you hear a kick on every beat: four on the floor.'},
+ {k:'do', text:'Select the snare or clap (a black key) and switch on **steps 5 and 13**.', hl:['w5','w13'],
+  expect:'The clap lands on beats 2 and 4, right between the kicks.'},
+ {k:'do', text:'Select the closed hat and switch on **every step**. Select the open hat and switch on **3, 7, 11 and 15**.', hl:['keys-white','w3','w7','w11','w15'],
+  expect:'Closed hat ticks all the way through; the open hat sits on the off-beats. That is a standard dance beat.'},
+ {k:'quiz', q:'Which drum steps make four-on-the-floor?', opts:['Kick on 1, 5, 9, 13','Kick on 1 and 9','Kick on every step','Kick on 5 and 13'], a:0, why:'One kick per beat: steps 1, 5, 9 and 13 of 16.'},
+ {k:'quiz', q:'A closed hat and an open hat play together. What does the closed hat do?', opts:['Nothing','Cuts off the open hat, like a real hi-hat','Doubles it','Mutes the kick'], a:1, why:'Closing the hat chokes the open one.'}
+],
+recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\u201316, black keys = drums','Kick 1/5/9/13, clap 5/13, hats on the off-beats']},
+
+{id:'l12', title:'Make it groove', icon:'≋', xp:100, steps:[
+ {k:'learn', title:'Sound and step edit', hl:['select'], screen:{h:'DRUMS', sub:'SOUND view', labels:['TUNE','SNAP','FM-RING','DECAY']},
+  text:['Tap {{SELECT}} on the drum page (press the knob in) to switch the four knobs between **SOUND** (the selected drum\u2019s own settings) and **STEP EDIT** (STEP, VELO for loudness, CHANCE, TEMPO).',
+        'Each drum has four sound knobs. Kick: TRANS, PITCH, BEND, DECAY. Snare: TUNE, SNAP, FM-RING, DECAY. Hats: TUNE, METAL, TONE, DECAY.']},
+ {k:'do', text:'Select the kick and turn its four knobs one at a time while the beat plays.', hl:['k1','k2','k3','k4','play'],
+  expect:'PITCH tunes it, DECAY changes the tail, BEND adds a pitch drop.'},
+ {k:'learn', title:'Accents, mutes, kits', hl:['select','presets','keys-white'],
+  text:['Hold {{SELECT}} and tap a white key to **accent** that step so it hits harder. Hold {{SELECT}} and tap a black key to **mute** that drum.',
+        'Hold {{SELECT}} and turn {{PRESETS}} to load one of six kits: **CLASSIC, 808, 909, ELECTRO, LO-FI, TECHNO**. Hold {{SELECT}} and turn {{ALGORITHM}} for a random beat.']},
+ {k:'do', text:'Hold {{SELECT}} and turn {{PRESETS}} through the kits while the beat plays.', hl:['select','presets'],
+  expect:'The rhythm stays; only the sounds change.'},
+ {k:'do', text:'Hold {{SELECT}} and tap a few hat steps to accent them.', hl:['select','keys-white'],
+  expect:'Those hits stand out. The hats start to groove instead of tick.'},
+ {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SELECT + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
+ {k:'learn', title:'P-locks and chance', hl:['keys-white','select','octm'],
+  text:['Normally a drum sounds the same on every step. A **p-lock** changes a drum\u2019s sound on one step only. Hold a white step key and turn **K1\u2013K4**. Hold a step and turn {{SELECT}} to set that step\u2019s **chance** (for example 50%). Hold a step and press {{OCT\u2212}} to clear its locks.',
+        'Both make a short loop feel less repetitive.']},
+ {k:'do', text:'Select the snare, hold its last step and turn the pitch knob up. Then select the hats, hold a few steps and turn {{SELECT}} for about 50% chance each.', hl:['keys-white','select'],
+  expect:'The last snare of each bar sounds different, and the hats vary every loop.'},
+ {k:'learn', title:'Finger drumming', hl:['seq','home','rec'],
+  text:['In **LIVE PADS** (Hold SEQ + HOME again) each key plays a drum. Press {{REC}} while the pattern runs and your hits are recorded, snapped to 1/16.']}
+],
+recap:['SELECT on drum page: SOUND \u2194 STEP EDIT','Hold SELECT + white key = accent; + black key = mute','Hold SELECT + PRESETS = kits; hold a step + knobs = p-lock']},
+
+{id:'l13', title:'A 303 bassline', icon:'∿', xp:100, steps:[
+ {k:'learn', title:'A second synth for bass', hl:['seq','glo'],
+  text:['Alongside the main synth, SHRUB has a **separate bass voice** modelled on the Roland TB-303, the squelchy bass behind acid house. It has its own filter, envelope, glide and accent.',
+        'A lane set to **BASS** plays this voice, so you can run a bassline and a synth part at the same time.']},
+ {k:'do', text:'In the SEQ screen select an empty lane. Hold {{SEQ}} and press {{GLO}}.', hl:['seq','glo'],
+  expect:'The lane turns **orange**. While it is selected on the SEQ page, the keys play the bass voice.'},
+ {k:'quiz', q:'How can you tell a lane is a BASS lane?', opts:['It turns orange','It turns green','It is longer','It is muted'], a:0, why:'BASS lanes are orange. NOTES and POLY lanes keep the normal color.'},
+ {k:'do', text:'Hold {{SELECT}} and turn {{ALGORITHM}} to the right. Keep going until a line sits well with your kick.', hl:['select','algorithm'],
+  expect:'A random bassline appears in your scale each time you turn.'},
+ {k:'learn', title:'Density and style', hl:['select','k1','k2'],
+  text:['While holding {{SELECT}}, **K1 sets density** (25\u2013100%, how many steps have notes) and **K2 sets the style**: CLASSIC, CHICAGO, TECHNO, HYPNOTIC, FUNK or MINIMAL.']},
+ {k:'do', text:'Hold {{SELECT}} and lower density with {{KNOB 1}}, then change the style with {{KNOB 2}}. Generate again.', hl:['select','k1','k2'],
+  expect:'Lower density leaves more space; higher is busier. Each style has its own feel.'},
+ {k:'do', text:'With the line playing, hold {{SEQ}} and press {{EDIT}}. Slowly sweep the knobs.', hl:['seq','edit','k1','k2','k3','k4'], screen:{h:'BASS', sub:'SEQ + EDIT', labels:['BASS CUT','RES','ENV','DCY']},
+  expect:'More RES and ENV make each note wow and squelch. Shorter DCY makes notes snappier. Sweeping these live is the classic acid performance.'},
+ {k:'quiz', q:'Which knob sets how quickly the bass filter closes after each note?', opts:['BASS CUT','RES','ENV','DCY'], a:3, why:'DCY is decay. ENV is how far the filter opens on each note.'},
+ {k:'learn', title:'Accents and slides', hl:[],
+  text:['Notes that overlap slide into each other over the **GLD** time (second page of the bass controls, with BASS LVL, BUS and ACC).',
+        'A note with **velocity above 100** counts as an accent: it hits harder and opens the filter further. The keys always send 100, so played notes are never accented. Raise a note\u2019s VELO in the lane\u2019s edit view, or let the random generator place accents for you.']}
+],
+recap:['Hold SEQ + GLO = BASS lane (orange)','Hold SELECT + ALGORITHM = random bassline; K1 density, K2 style','Hold SEQ + EDIT = BASS CUT, RES, ENV, DCY']}
+]});

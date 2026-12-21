@@ -1,0 +1,66 @@
+(window.UNITS=window.UNITS||[]).push({
+id:'u5', title:'Arrange a track', blurb:'Sections, song structure, mixing, your first track', color:'t',
+lessons:[
+{id:'l14', title:'Sequences and patterns', icon:'▥', xp:90, steps:[
+ {k:'learn', title:'Sections of a song', hl:['seqkeys','drumkeys'],
+  text:['One preset holds **19 synth sequences** and **8 drum patterns**. Treat them as sections: sequence 1 for the verse, sequence 2 for the chorus; drum pattern 1 for the main beat, pattern 2 for a fill.',
+        'Pick them from the keyboard while holding {{SEQ}}. The **lower 19 keys** (F3\u2013B4, black keys included) are sequences 1\u201319. The **top 8 keys** (C5\u2013G5) are drum patterns 1\u20138.']},
+ {k:'tap', q:'Tap one of the keys for **drum patterns** (hold SEQ + one of these).', ans:['drumkeys'], why:'The top eight keys, C5 to G5.'},
+ {k:'quiz', q:'Which sequence does Hold SEQ + the lowest key (F3) pick?', opts:['Sequence 1','Sequence 19','Drum pattern 1','Mute'], a:0, why:'F3 is the first of the 19 sequence keys.'},
+ {k:'do', text:'Hold {{SEQ}}, hold the key of sequence 1, then press an empty key.', hl:['seq','seqkeys'],
+  expect:'You land on a copy of sequence 1, ready to change. Add a lane or change notes: that is your chorus.'},
+ {k:'do', text:'Copy drum pattern 1 to pattern 2 the same way and add extra snare and hat hits near the end.', hl:['seq','drumkeys'],
+  expect:'Pattern 2 is your fill.'},
+ {k:'learn', title:'Switch in time', hl:['seq','k4'],
+  text:['When you pick a new sequence while playing, it waits for the next bar so the change lands in time. Hold {{SEQ}} + {{KNOB 4}} to change **SWITCH**: BAR, BEAT or 1/16. While a pick is waiting, its key pulses.',
+        'Press {{SEQ}} **twice quickly** for the **SEQ KEYS latch**: the keys pick sequences without holding SEQ. Leave with SEQ twice again, or either OCT button.']},
+ {k:'do', text:'Press {{PLAY}}. Double-tap {{SEQ}} and switch between sequences 1 and 2 and drum patterns 1 and 2.', hl:['play','seq','seqkeys','drumkeys'],
+  expect:'Each change waits for the bar line, so it always sounds in time.'},
+ {k:'learn', title:'Knobs and loops', hl:['seq','k3','glo'],
+  text:['Hold {{SEQ}} + {{KNOB 3}} for **PARAMS**. **STAY** leaves the knobs where the lanes\u2019 recordings last moved them. **RETURN** puts them back where they were when you switch sequence or stop.',
+        'In {{GLO}} \u2192 GLOBAL \u2192 PLAY, set **SEQ KEEP** to ON and the running sequence keeps playing when you load a preset that has none. You can browse sounds under your own loop.']},
+ {k:'quiz', q:'You are in sequence 1 and press the key for sequence 2 mid-bar. When does it switch?', opts:['Instantly','At the next bar (or beat, depending on SWITCH)','Only when stopped','Never'], a:1, why:'Switches are timed for you. SWITCH sets BAR, BEAT or 1/16.'}
+],
+recap:['Hold SEQ + F3\u2013B4 = sequence 1\u201319; + C5\u2013G5 = drum pattern 1\u20138','Copy: hold SEQ, hold key, press an empty key','SEQ twice = SEQ KEYS latch']},
+
+{id:'l15', title:'Song structure and mix', icon:'☰', xp:100, steps:[
+ {k:'learn', title:'PATCHAIN: drums that arrange themselves', hl:['seq','k1','k2'],
+  text:['On the DRUMS page, hold {{SEQ}} + {{KNOB 1}} to choose a **PATCHAIN mode** and {{SEQ}} + {{KNOB 2}} for **CHAIN N** (2\u20138 patterns in the chain). The drums then play patterns in order automatically.',
+        '**AAAB**: pattern 1 for three bars, then one of the others every fourth bar. **FILL 8**: pattern 1 for seven bars, a fill on the eighth. **BREAK 8**: patterns 1\u20134 for 4, 2, 1 and 1 bars, thinning the beat into a drop. **ABCD**: each pattern one bar, in order. **RANDOM**: a random pattern each bar.']},
+ {k:'quiz', q:'You want the main beat for three bars, then a variation every fourth bar. Which mode?', opts:['ABCD','AAAB','PINGPONG','RANDOM'], a:1, why:'AAAB: pattern 1 for three bars, one of the others on bar four.'},
+ {k:'do', text:'Build four drum patterns: 1 = main beat, 2 = variation, 3 = fill, 4 = break. On DRUMS, set CHAIN N to 4 and PATCHAIN to AAAB. Press {{PLAY}}.', hl:['seq','k1','k2','play'],
+  expect:'Three bars of the main beat, then a change on bar 4.'},
+ {k:'learn', title:'SONG: bring parts in and out', hl:['seq','arp'],
+  text:['Hold {{SEQ}} + {{ARP}} to open or close **SONG**. While it is open, the keys **mute and unmute lanes** instead of picking patterns. Closing it brings the pattern keys back.',
+        'The guide says little more about SONG, so treat it as something to explore.']},
+ {k:'do', text:'With your synth lanes playing, open SONG. Start with only the drums, then bring in the bass, then chords, then the lead. Take them away in reverse for an outro.', hl:['seq','arp','keys'],
+  expect:'You have built an intro, a drop and an outro just by muting and unmuting lanes.'},
+ {k:'learn', title:'Balance it', hl:['glo'], screen:{h:'MAIN OUT', sub:'GLO, first tab', labels:['SYN','SUB','BASS','DRUMS']},
+  text:['Press {{GLO}}. The first tab, **MAIN OUT**, is a mixer for the four layers of a track: **SYN**, **SUB**, **BASS** (the 303 voice) and **DRUMS**. Turn K1\u2013K4 to balance them before you save.',
+        'Hold {{SELECT}} on the drums page and turn the knobs for individual drum levels.']},
+ {k:'quiz', q:'Your kick is getting buried. Where do you turn the whole drum layer up?', opts:['GLO \u2192 MAIN OUT, DRUMS','HOME, CUTOFF','ARP, GATE','SAVE'], a:0, why:'MAIN OUT is the four-fader mixer: SYN, SUB, BASS, DRUMS.'},
+ {k:'learn', title:'Saving a big track', hl:['save'],
+  text:['A preset slot has about 1 KB for the sound plus all sequences and drum patterns. SAVE fits what it can and tells you:',
+        '**SAVED**: everything fitted. **SAVED THINNED**: dense knob recordings were simplified, usually inaudibly. **SAVED NO LANES**: the sound saved but the sequences were too big and went to a working slot. **SAVED AUX CUT / LFOS CUT / NO LFO 4**: parts of the sound were trimmed. **NOT SAVED: STORAGE FULL**: save over something you no longer need.',
+        'If you see THINNED or NO LANES, re-record knob movements with fewer, slower moves.']},
+ {k:'quiz', q:'SAVE says SAVED THINNED. What happened?', opts:['Nothing was saved','Dense knob recordings were simplified to fit','The sound was deleted','Your name was shortened'], a:1, why:'THINNED simplifies dense knob recordings. Usually you will not hear the difference.'}
+],
+recap:['Hold SEQ + K1/K2 on DRUMS = PATCHAIN and CHAIN N','Hold SEQ + ARP = SONG (keys mute lanes)','GLO \u2192 MAIN OUT mixes SYN, SUB, BASS, DRUMS']},
+
+{id:'l16', title:'Your first track', icon:'★', xp:200, steps:[
+ {k:'learn', title:'Everything at once', hl:[],
+  text:['This lesson builds a short techno-style track with drums, a bass, chords, two sections and a saved preset. Follow it once as written, then repeat with your own sounds. Allow about half an hour.',
+        'Each step is an action on your FM-1. Tap Done after each.']},
+ {k:'do', text:'**Start clean.** Load INIT slot 101 and press {{SEQ}}. Turn {{KNOB 4}} (TEMPO) to about 125 BPM.', hl:['seq','k4'], expect:'The screen shows SEQ 1 and the tempo.'},
+ {k:'do', text:'**Drums.** Hold {{SEQ}} + {{HOME}}. Hold {{SELECT}} and turn {{PRESETS}} to TECHNO. Kick on 1, 5, 9, 13. Clap on 5 and 13. Open hat on 3, 7, 11, 15. Closed hat on every step, a few accented. Press {{PLAY}}.', hl:['seq','home','select','w1','w5','w9','w13'], expect:'A steady four-on-the-floor loop. This is drum pattern 1.'},
+ {k:'do', text:'**A break.** Hold {{SEQ}}, hold the key for drum pattern 1 (C5), and press the key for pattern 2 (the black key just above it). In pattern 2 clear the kick and keep the hats and clap.', hl:['seq','drumkeys'], expect:'Pattern 2 is your breakdown: all rhythm, no kick.'},
+ {k:'do', text:'**Bass.** Press {{SEQ}}, select **lane 8**, hold {{SEQ}} + {{GLO}} to make it a BASS lane. Hold {{SELECT}}, set style TECHNO and density about 60%, and turn {{ALGORITHM}} until the line sits well with the kick. Hold {{SEQ}} + {{EDIT}} and lower BASS CUT a little.', hl:['seq','glo','scl','algorithm','edit'], expect:'An orange lane with a rolling bass under the kick. Chords will use the lower lanes.'},
+ {k:'do', text:'**Chords.** Press {{SCL}}: KEY A, a minor scale, CHORD TRIAD. Select **lane 1** and turn {{ALGORITHM}} until it is 4 bars long. Press {{REC}} and play the **C, A, E, B** keys, one per bar.', hl:['scl','n:C','n:A','n:E','n:B','rec'], expect:'Am, F, C, G. Each chord is recorded with every note in its own lane, so lanes 1\u20133 now hold the chords.'},
+ {k:'do', text:'**Make a section.** Hold {{SEQ}}, hold the key for sequence 1 and press the next key to copy it to sequence 2. In sequence 2 mute the bass lane with {{SEQ}} + {{FX}}.', hl:['seq','seqkeys','fx'], expect:'Sequence 1 is the groove; sequence 2 is the breakdown.'},
+ {k:'do', text:'**Arrange.** Press {{PLAY}}. Double-tap {{SEQ}}. Switch between sequence 1 with drum pattern 1 and sequence 2 with drum pattern 2.', hl:['play','seq'], expect:'Every change waits for the bar line.'},
+ {k:'do', text:'**Let the drums run themselves.** On DRUMS, hold {{SEQ}} and set PATCHAIN to AAAB with CHAIN N at 2.', hl:['seq','k1','k2'], expect:'The main beat plays three bars, the break pattern every fourth.'},
+ {k:'do', text:'**Balance.** Press {{GLO}} and use MAIN OUT so nothing masks the kick.', hl:['glo'], expect:'SYN, BASS and DRUMS sit together.'},
+ {k:'do', text:'**Save.** Press {{SAVE}}, pick a free slot from 101, name it, press {{SAVE}} again.', hl:['save'], expect:'SAVED. Note which message appears.'}
+],
+recap:['Drums, bass, chords, two sections, PATCHAIN, mix, save','You can now build and save a full track on the FM-1']}
+]});

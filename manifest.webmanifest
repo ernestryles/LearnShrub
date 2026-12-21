@@ -1,0 +1,29 @@
+{
+ "name": "FM-1 SHRUB lessons",
+ "short_name": "FM-1 lessons",
+ "description": "Step-by-step lessons for the FM-1 running SHRUB firmware V2.60",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#edf0ef",
+ "theme_color": "#1d6a3a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

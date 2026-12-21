@@ -185,3 +185,7 @@ b{font-weight:600}
 html{-webkit-tap-highlight-color:transparent}
 body{-webkit-touch-callout:none}
 .top{padding-top:calc(20px)}
+
+.snd{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;flex:none}
+.snd:hover{color:var(--ink)}
+.chips{align-items:center}

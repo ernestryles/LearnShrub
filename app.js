@@ -14,6 +14,9 @@ function bumpStreak(){
 }
 function liveStreak(){var t=today(),y=new Date();y.setDate(y.getDate()-1);return(S.last===t||S.last===today(y))?S.streak:0}
 
+if(window.SFX)SFX.setMuted(S.mute);
+function sndIcon(){return S.mute?'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'}
+function sndBtn(){return'<button class="snd" data-a="snd" aria-label="'+(S.mute?'Sound off, tap to turn on':'Sound on, tap to mute')+'">'+sndIcon()+'</button>'}
 var app=document.getElementById('app'),scroller=document.getElementById('scroller');
 function top0(){scroller.scrollTop=0}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -30,7 +33,7 @@ function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
   var h='<div class="top"><div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.60</p></div></div>'+
-   '<div class="chips"><span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
+   '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){
     h+='<div class="overall"><div class="bar"><i style="width:'+Math.round(doneN/LESSONS.length*100)+'%"></i></div><span>'+doneN+' of '+LESSONS.length+' lessons</span></div>';
@@ -86,7 +89,7 @@ function renderStep(){
   if(s.screen)run.lastScreen=s.screen;
   run.st='ready';run.sel=null;run.placed=[];run.taps=0;
   var showPanel=(s.k==='learn'||s.k==='do'||s.k==='tap');
-  var h='<div class="lbar"><button class="x" data-a="quit" aria-label="Leave lesson">\u2715</button><div class="bar"><i style="width:'+pct+'%"></i></div><span class="ttl">'+esc(run.l.title)+'</span></div>'+
+  var h='<div class="lbar"><button class="x" data-a="quit" aria-label="Leave lesson">\u2715</button><div class="bar"><i style="width:'+pct+'%"></i></div><span class="ttl">'+esc(run.l.title)+'</span>'+sndBtn()+'</div>'+
         '<main class="lmain u-'+run.l.unit.color+'">';
   if(showPanel)h+='<div class="panelwrap"><div id="panel"></div></div>';
   h+='<section class="card step k-'+s.k+'">';
@@ -144,11 +147,11 @@ function onTap(toks,el){
   if(run.st!=='ready')return;
   var s=curStep().s,ok=toks.some(function(t){return s.ans.indexOf(t)>=0});
   if(ok){
-    run.st='right';Panel.mark(el,'good');feedback('right','Correct',s.why);
+    run.st='right';SFX.play('right');Panel.mark(el,'good');feedback('right','Correct',s.why);
     Panel.show({hl:[],tap:false,screen:run.lastScreen});Panel.mark(el,'good');
     setMain();
   } else {
-    run.taps++;Panel.mark(el,'bad');setTimeout(function(){el.classList.remove('bad')},700);
+    run.taps++;SFX.play('wrong');Panel.mark(el,'bad');setTimeout(function(){el.classList.remove('bad')},700);
     if(run.taps===1)requeue();
     feedback('soft','Not that one','Try again.');
     if(run.taps>=2){Panel.show({hl:s.ans,tap:true,onTap:onTap,screen:run.lastScreen});feedback('soft','Not that one','The pulsing control is the answer.')}
@@ -170,12 +173,12 @@ function check(){
   if(s.k==='quiz'){
     var ok=run.opts[run.sel].ok;
     [].forEach.call(document.querySelectorAll('.opt'),function(b,i){b.disabled=true;if(run.opts[i].ok)b.classList.add('right');else if(i===run.sel)b.classList.add('wrong')});
-    run.st=ok?'right':'wrong';
+    run.st=ok?'right':'wrong';SFX.play(ok?'right':'wrong');
     if(!ok)requeue();
     feedback(ok?'right':'wrong',ok?'Correct':'Not quite',s.why);
   } else if(s.k==='order'){
     var ok2=run.placed.every(function(p,i){return p.i===i});
-    run.st=ok2?'right':'wrong';
+    run.st=ok2?'right':'wrong';SFX.play(ok2?'right':'wrong');
     if(!ok2){requeue();
       document.getElementById('slots').innerHTML=s.items.map(function(t){return'<li><span class="chip placed fixed">'+fmt(t)+'</span></li>'}).join('');
       document.getElementById('pool').innerHTML='';
@@ -197,7 +200,7 @@ function finish(){
   S.xp+=gain;bumpStreak();
   var prev=S.done[l.id];
   if(!prev||starsN>prev.stars)S.done[l.id]={stars:starsN};
-  save();
+  save();SFX.play('done');
   var gi=LESSONS.indexOf(l),nxt=LESSONS[gi+1];
   var h='<div class="finish u-'+l.unit.color+'"><div class="medal" aria-hidden="true">'+esc(l.icon)+'</div><h2>Lesson complete</h2><p class="sub">'+esc(l.title)+'</p>'+
    '<div class="stats"><div><b>+'+gain+'</b><small>XP</small></div><div><b class="st">'+stars(starsN)+'</b><small>'+(run.miss?run.miss+' slip'+(run.miss>1?'s':''):'No slips')+'</small></div><div><b>'+liveStreak()+'</b><small>day streak</small></div></div>'+
@@ -210,11 +213,12 @@ function finish(){
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-a]');if(!t)return;
   var a=t.getAttribute('data-a');
+  if(a==='snd'){S.mute=!S.mute;save();SFX.setMuted(S.mute);[].forEach.call(document.querySelectorAll('.snd'),function(b){b.innerHTML=sndIcon();b.setAttribute('aria-label',S.mute?'Sound off, tap to turn on':'Sound on, tap to mute')});SFX.play('pop');return}
   if(a==='tab'){tab=t.getAttribute('data-v');renderPath();return}
   if(a==='open'){if(t.disabled)return;startLesson(t.getAttribute('data-l'));return}
   if(a==='all'){S.all=t.checked;save();renderPath();return}
   if(a==='reset'){if(!confirmReset){confirmReset=true;renderPath();setTimeout(function(){if(confirmReset){confirmReset=false;if(view==='path')renderPath()}},4000);return}
-    S={done:{},xp:0,streak:0,last:'',all:false};save();confirmReset=false;renderPath();return}
+    S={done:{},xp:0,streak:0,last:'',all:false,mute:S.mute};save();confirmReset=false;renderPath();return}
   if(a==='quit'){view='path';run=null;renderPath();return}
   if(!run)return;
   var s=curStep().s;
@@ -227,7 +231,7 @@ document.addEventListener('click',function(e){
   if(a==='main'){
     if(run.st==='ready'){
       if(s.k==='learn')return next();
-      if(s.k==='do'){run.st='right';document.getElementById('expect').hidden=false;setMain();document.getElementById('expect').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+      if(s.k==='do'){run.st='right';SFX.play('pop');document.getElementById('expect').hidden=false;setMain();document.getElementById('expect').scrollIntoView({block:'nearest',behavior:'smooth'});return}
       if(s.k==='quiz'||s.k==='order')return check();
     } else next();
   }

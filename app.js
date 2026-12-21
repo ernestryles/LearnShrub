@@ -53,7 +53,7 @@ function renderPath(){
       h+='</ol></section>';
     });
     h+='<div class="tools"><label class="sw"><input type="checkbox" data-a="all" '+(S.all?'checked':'')+'> Unlock every lesson</label>'+
-       '<button class="ghost" data-a="reset">'+(confirmReset?'Tap again to erase progress':'Reset progress')+'</button></div>'+
+       '<button class="ghost" data-a="upd">Check for updates</button><button class="ghost" data-a="reset">'+(confirmReset?'Tap again to erase progress':'Reset progress')+'</button></div>'+
        '<p class="fine">These lessons follow the SHRUB guide at shrub.audio/guide. Try each \u201cTry it\u201d step on your own FM-1; the lessons haven\u2019t been tested against hardware.</p>';
   } else {
     h+='<div class="cheat"><p class="lead">Every lesson\u2019s recap in one place. Press <kbd>/</kbd> or tap the box to filter.</p><input id="flt" type="search" placeholder="Filter, e.g. drums, SEQ, save" aria-label="Filter cheat sheet">';
@@ -215,6 +215,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-a]');if(!t)return;
   var a=t.getAttribute('data-a');
   if(a==='snd'){S.mute=!S.mute;save();SFX.setMuted(S.mute);[].forEach.call(document.querySelectorAll('.snd'),function(b){b.innerHTML=sndIcon();b.setAttribute('aria-label',S.mute?'Sound off, tap to turn on':'Sound on, tap to mute')});SFX.play('pop');return}
+  if(a==='upd'){refreshApp();return}
   if(a==='tab'){tab=t.getAttribute('data-v');renderPath();return}
   if(a==='open'){if(t.disabled)return;startLesson(t.getAttribute('data-l'));return}
   if(a==='all'){S.all=t.checked;save();renderPath();return}
@@ -243,5 +244,33 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&view==='lesson'&&!/BUTTON|INPUT/.test((document.activeElement||{}).tagName||'')){var m=document.getElementById('main');if(m&&!m.disabled)m.click()}
 });
 window.addEventListener('resize',function(){if(view==='lesson'&&document.getElementById('panel')){var s=curStep().s;if(s.k!=='tap')Panel.show({hl:s.hl||[],screen:s.screen||run.lastScreen||null})}});
+/* ---------- refresh: pull down on the lesson list, or tap "Check for updates" ---------- */
+var refreshing=false,THRESH=90,ty=null,dyNow=0;
+function ptrEl(){var e=document.getElementById('ptr');if(!e){e=document.createElement('div');e.id='ptr';e.className='ptr';e.setAttribute('role','status');document.body.appendChild(e)}return e}
+function showPtr(text,prog,dy){var e=ptrEl();e.textContent=text;e.style.opacity=prog;e.style.transform='translate(-50%,'+Math.min((dy||120)*0.4,48)+'px)'}
+function hidePtr(){var e=document.getElementById('ptr');if(e){e.style.opacity=0;e.style.transform='translate(-50%,0)'}}
+function refreshApp(){
+  if(refreshing)return;refreshing=true;
+  showPtr('Updating\u2026',1);
+  var files=(window.APP_FILES||[]).concat(['sw.js']);
+  /* probe with a unique URL so a saved offline copy can't answer: proves we really reached the server */
+  fetch('version.js?t='+Date.now(),{cache:'reload'}).then(function(r){if(!r.ok)throw new Error('probe')})
+  .then(function(){return Promise.all(files.map(function(f){return fetch(f,{cache:'reload'}).then(function(r){if(!r.ok)throw new Error(f)})}))})
+  .then(function(){
+    var p=[];
+    if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+    if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}));
+    return Promise.all(p);
+  })
+  .then(function(){location.reload()},function(){refreshing=false;showPtr('Can\u2019t reach the server. Are you offline?',1);setTimeout(hidePtr,2800)});
+}
+scroller.addEventListener('touchstart',function(e){ty=(view==='path'&&!refreshing&&scroller.scrollTop<=0&&e.touches.length===1)?e.touches[0].clientY:null;dyNow=0},{passive:true});
+scroller.addEventListener('touchmove',function(e){
+  if(ty===null)return;var dy=e.touches[0].clientY-ty;
+  if(dy>8&&scroller.scrollTop<=0){dyNow=dy;showPtr(dy>=THRESH?'Release to update':'Pull to update',Math.min(1,dy/THRESH),dy)}else{dyNow=0;hidePtr()}
+},{passive:true});
+scroller.addEventListener('touchend',function(){if(ty!==null&&dyNow>=THRESH)refreshApp();else if(!refreshing)hidePtr();ty=null;dyNow=0},{passive:true});
+scroller.addEventListener('touchcancel',function(){ty=null;dyNow=0;if(!refreshing)hidePtr()},{passive:true});
+
 renderPath();
 })();

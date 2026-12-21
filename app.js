@@ -66,6 +66,7 @@ function renderPath(){
     });
     h+='</div>';
   }
+  h+='<div class="ver" aria-label="App version">'+esc(window.APP_VERSION||'')+'</div>';
   app.className='';
   app.innerHTML=h;
   var f=document.getElementById('flt');

@@ -41,9 +41,7 @@ b{font-weight:600}
 /* top */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 12px}
 .brand{display:flex;gap:12px;align-items:center}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--acc);box-shadow:0 4px 0 var(--acc-d);position:relative;flex:none}
-.logo::before,.logo::after{content:"";position:absolute;background:var(--acc-ink);border-radius:2px;opacity:.9}
-.logo::before{left:10px;top:9px;width:4px;height:22px;box-shadow:8px 5px 0 var(--acc-ink),16px -2px 0 var(--acc-ink)}
+.logo{width:40px;height:40px;border-radius:10px;display:block;flex:none;box-shadow:0 3px 0 var(--acc-d)}
 .brand h1{font-size:24px}.brand p{margin:0;color:var(--muted);font:500 12px var(--mono);letter-spacing:.04em}
 .chips{display:flex;gap:8px}
 .chip{font:500 13px var(--mono);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}

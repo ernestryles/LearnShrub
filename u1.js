@@ -3,7 +3,7 @@ id:'u1', title:'Get playing', blurb:'Volume, presets, banks, buttons, saving', c
 lessons:[
 {id:'l1', title:'Play your first preset', icon:'♪', xp:60, steps:[
  {k:'learn', title:'Meet the FM-1', hl:['knobs','buttons','keys'],
-  text:['The FM-1 has **7 knobs**, **14 buttons** and **27 keys**. Every SHRUB feature is some combination of these, so the tour starts here.',
+  text:['The FM-1 has **7 endless knobs plus the MASTER knob**, **14 buttons** and **27 keys**. Every SHRUB feature is some combination of these, so the tour starts here.',
         'In this lesson you will turn it up, browse sounds, and jump between sound banks.']},
  {k:'do', text:'Hold down any key. While you hold it, turn {{MASTER}} to the right, then back to the left.', hl:['master','keys'],
   expect:'The note gets louder as you turn right and quieter as you turn left. Leave it at a comfortable level.'},
@@ -38,7 +38,7 @@ recap:['MASTER = volume','PRESETS browses; the sound loads when you stop turning
         '{{ALGORITHM}} is different: it changes the **type** of the thing you are on. Which wavetable, which filter type, which arp pattern.']},
  {k:'tap', q:'Tap the knob that changes the type of the thing you are on (which wavetable, which filter).', ans:['algorithm'], why:'ALGORITHM picks the type. The four KNOB knobs adjust values.'},
  {k:'learn', title:'Latch: hands free', hl:['octm','octp'],
-  text:['Pressing {{OCT\u2212}} and {{OCT+}} **together** latches the notes you are holding, so they keep sounding after you let go. Press both again to release.',
+  text:['Pressing {{OCT\u2212}} and {{OCT+}} **together** latches the notes you are holding, so they keep sounding after you let go. Press both again to release. Tap a latched note\u2019s key to release just that note.',
         'You will use this constantly, because it frees both hands to turn knobs.']},
  {k:'do', text:'Hold a key. Press {{OCT\u2212}} and {{OCT+}} together. Let go of the key. Then press both again.', hl:['octm','octp','keys'],
   expect:'The note keeps playing after you let go, then stops when you press both again.'},

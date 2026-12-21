@@ -1,7 +1,7 @@
 {
  "name": "Learn Shrub",
  "short_name": "Learn Shrub",
- "description": "Step-by-step lessons for the FM-1 running SHRUB firmware V2.60",
+ "description": "Step-by-step lessons for the FM-1 running SHRUB firmware V2.62",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

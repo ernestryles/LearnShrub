@@ -10,7 +10,7 @@ lessons:[
   expect:'KEY and SCALE show on the first page. With KEY set to \u2013\u2013 every note is allowed.'},
  {k:'learn', title:'What happens to a wrong note?', screen:{h:'SCALE', sub:'SCL page 2', labels:['OUT OF KEY','KEYS LIT','ARP+SCALE','']}, hl:['select'],
   text:['Turn {{SELECT}} to page 2. **OUT OF KEY** decides what happens when you press a note outside the scale:',
-        '**CORRECT** moves it to the nearest scale note. **MUTE** silences it. **THRU** plays it anyway. **KEYS LIT** lights the keys that belong to your scale.']},
+        '**CORRECT** moves it to a note in the scale. **MUTE** silences it. **THRU** plays it anyway. **KEYS LIT** lights the keys that belong to your scale: ALWAYS keeps them softly lit on every page, SCALE PAGE only on this one.']},
  {k:'do', text:'On page 2 set OUT OF KEY to CORRECT and KEYS LIT to ALWAYS. Then play random keys, including unlit ones.', hl:['select','keys'],
   expect:'Everything you play sounds like it belongs to A minor.'},
  {k:'quiz', q:'OUT OF KEY is set to MUTE. You press a key outside the scale. What happens?', opts:['It moves to the nearest scale note','It stays silent','It plays anyway','It turns the scale off'], a:1, why:'MUTE silences notes outside the scale. CORRECT would move them, THRU plays them.'},
@@ -48,12 +48,13 @@ recap:['White keys = scale steps, C = step 1','Black keys = chord type','A minor
  {k:'do', text:'Turn {{ALGORITHM}} through a few patterns while it plays.', hl:['algorithm'],
   expect:'The same chord becomes different melodies: up, down and more. There are 19 patterns.'},
  {k:'learn', title:'Four knobs on page 1', hl:['k1','k2','k3','k4'], screen:{h:'ARP', sub:'page 1', labels:['RATE','GATE','OCTAVES','CHANCE']},
-  text:['**RATE** is how fast the notes step (1/8, 1/16, and so on). **GATE** is how long each note holds: low is short and choppy, high is smooth. **OCTAVES** is how many octaves the pattern climbs before repeating. **CHANCE** is the probability each note plays.']},
+  text:['**RATE** is how fast the notes step (1/8, 1/16, and so on). **GATE** is how long each note holds: low is short and choppy, high is smooth. **OCTAVES** is how many octaves the pattern climbs before repeating. **CHANCE** is the probability each note plays.',
+        'Page 2 adds OFFSET, REPEATS, RETRIG and LATCH. Page 3 is **SWING** (50\u201375%), which also swings your sequences and drums.']},
  {k:'quiz', q:'You want the arp notes short and percussive. Which setting?', opts:['Lower GATE','Raise OCTAVES','Lower RATE','Raise CHANCE'], a:0, why:'GATE sets how long each note holds. Low is short and choppy.'},
  {k:'quiz', q:'You want a looser line where some notes drop out at random. Which setting?', opts:['GATE','OCTAVES','CHANCE','RATE'], a:2, why:'CHANCE lowers the probability each note plays.'},
  {k:'learn', title:'Keep the arp while you browse', hl:['scl'],
   text:['**ARP+SCALE** (SCL page 2, or GLO \u2192 GLOBAL \u2192 PLAY) has two settings. **PRESET**: each preset brings its own arp, key, scale and chord. **GLOBAL**: your settings stay when you change presets.',
         'GLOBAL is what you want while building a track in one key. Browse presets with the arp still running to audition sounds for a part.']}
 ],
-recap:['ARP once opens, twice toggles','Page 1: RATE, GATE, OCTAVES, CHANCE. Page 2 has LATCH','ALGORITHM = 19 patterns']}
+recap:['ARP once opens, twice toggles','Page 1: RATE, GATE, OCTAVES, CHANCE. Page 2 has LATCH. Page 3 is SWING','ALGORITHM = 19 patterns']}
 ]});

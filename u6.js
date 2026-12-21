@@ -62,7 +62,7 @@ recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = ne
  {k:'do', text:'Press {{FX}}. Add CHORUS, then DELAY, then REVERB. Then swap DELAY and REVERB with MOVE ({{KNOB 3}}).', hl:['fx','k1','k2','k3'], expect:'Echoes of a reverb sound washier than reverb on echoes.'},
  {k:'quiz', q:'DISTORTION is in slot 1, followed by DELAY. What gets distorted?', opts:['Only the dry sound; the echoes stay clean','Everything, echoes included','Only the delay','Nothing'], a:0, why:'Effects pass in order. Distortion first distorts only the dry sound.'},
  {k:'learn', title:'Voicing', hl:['glo'], screen:{h:'VOICING', sub:'GLO tab 2, page 1', labels:['MONO','LEGATO','GLIDE','ALWAYS']},
-  text:['Press {{GLO}} and open the **VOICING** tab. **MONO** plays one note at a time. **LEGATO** doesn\u2019t restart the envelope when notes overlap. **GLIDE** slides pitch from one note to the next. Page 2 adds small random offsets to PAN, TUNE or MOD so repeated notes sound less mechanical.']},
+  text:['Press {{GLO}} and open the **VOICING** tab. **MONO** plays one note at a time. **LEGATO** doesn\u2019t restart the envelope when notes overlap. **GLIDE** slides pitch from one note to the next. Page 2 gives every new note a small random offset to CUTOFF, TUNING, PAN or VOLUME, so repeated notes sound less mechanical.']},
  {k:'do', text:'On a lead set MONO, LEGATO and GLIDE and play overlapping notes.', hl:['glo','k1','k2','k3'], expect:'The pitch slides like a voice.'},
  {k:'quiz', q:'You want chords to sound looser and more analogue. What do you add?', opts:['A little random TUNE offset','More RES','Faster RATE','A longer GATE'], a:0, why:'Per-note random TUNE makes repeated notes slightly different.'}
 ],

@@ -32,9 +32,9 @@ recap:['SEQ, PLAY, REC; count-in from stop, next bar while playing','Knob moves 
  {k:'do', text:'Hold {{SEQ}} and press {{OCT+}} to clear your lane. Record again.', hl:['seq','octp'],
   expect:'The lane is empty again and ready for a new take. Repeat until starting and stopping a recording feels easy.'},
  {k:'learn', title:'Recording chords', hl:['seq','env'],
-  text:['Chord mode itself is not recorded, but the full chord is. On a NOTES lane each note of the chord goes into its **own lane**, so a triad uses three of your eight lanes.',
-        'A **POLY** lane keeps a whole chord in a single lane. Hold {{SEQ}} + {{ENV}} to switch a lane between NOTES and POLY.']},
- {k:'quiz', q:'You will layer chords, drums and a bass. Why would you use a POLY lane for the chords?', opts:['It is louder','It keeps each chord in one lane, so you keep lanes free','It records knob moves only','It turns on the arp'], a:1, why:'A triad on a NOTES lane uses three lanes. POLY keeps it to one.'}
+  text:['Chord mode itself is not recorded, but every note of the chord is. A **NOTES** lane plays one note at a time (the last note at a step wins), so chords need a **POLY** lane. In a POLY lane each note keeps its own length and velocity, and up to eight can sound together.',
+        'Select a lane and hold {{SEQ}} + {{ENV}} to switch it between NOTES and POLY. Then record as usual: play the keys, use chord mode or send MIDI.']},
+ {k:'quiz', q:'You want to record chords. Which lane type do you set first?', opts:['POLY','NOTES','BASS','They are all the same'], a:0, why:'A POLY lane holds whole chords. A NOTES lane plays one note at a time.'}
 ],
 recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ + OCT\u2212 / OCT+ / both = delete point / clear lane / clear all','SEQ + ENV toggles NOTES and POLY']},
 
@@ -52,12 +52,13 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
         'Press REC, PLAY or leave the page to finish.']},
  {k:'do', text:'Place a few notes with GATE low, then a few with GATE high. Press {{PLAY}}.', hl:['k3','play'],
   expect:'Short notes bounce, long notes slide into each other.'},
- {k:'learn', title:'Swing, transpose, mute', hl:['seq','k1','select','fx'],
+ {k:'learn', title:'Swing, transpose, mute', hl:['seq','k1','scl','fx'],
   text:['Hold {{SEQ}} + {{KNOB 1}}: **SWING**, 50\u201375%. At 50% the timing is straight; higher pushes every other step later for a shuffle.',
-        'Hold {{SEQ}} and turn {{SELECT}} to **transpose** the sequence up or down, then turn {{ALGORITHM}} to commit it. Hold {{SEQ}} + {{FX}} to **mute** a lane. Nothing is deleted.']},
+        'Hold {{SEQ}} and press {{SCL}} to **transpose**. The screen says TRANSPOSE SEQ and the keys stop playing notes: each key moves the sequence up or down by its distance from the middle F, and the middle F puts it back. It takes hold at each lane\u2019s next note, so you can play a chord progression under a running pattern with one finger. Turn {{ALGORITHM}} to commit the change into the notes.',
+        'Hold {{SEQ}} + {{FX}} to **mute** a lane. Nothing is deleted.']},
  {k:'quiz', q:'Which combination mutes the selected lane without deleting it?', opts:['SEQ + OCT\u2212','SEQ + FX','SEQ + ARP','SEQ + GLO'], a:1, why:'SEQ + FX mutes or unmutes. Muting is how you build up and break down a track.'},
  {k:'learn', title:'Slides between notes', hl:['glo'],
   text:['For bassline slides go to {{GLO}} and open VOICING. Turn **MONO** on, **LEGATO** on, raise **GLIDE** and switch **ALWAYS** on. Overlapping notes now slide into each other. Set GLIDE to zero to switch it off.']}
 ],
-recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SELECT transpose']}
+recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SCL transpose (ALGORITHM commits)']}
 ]});

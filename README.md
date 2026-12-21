@@ -1,4 +1,4 @@
-# FM-1 SHRUB lessons
+# Learn Shrub
 
 Duolingo-style lessons for the M-VAVE FM-1 running SHRUB firmware V2.60. A static web app: no build step.
 

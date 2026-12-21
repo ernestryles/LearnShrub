@@ -198,7 +198,8 @@ button,[data-a],.el{touch-action:manipulation}
 .lbar .x::after{content:"";position:absolute;inset:-6px}
 .top .snd{width:42px;height:42px}
 
-.ver{position:fixed;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));font:500 11px var(--mono);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 9px;opacity:.85;pointer-events:none;z-index:3}
+/* version tag: sits at the very end of the lesson list, in the bottom-right */
+.ver{display:block;width:max-content;margin:24px 0 0 auto;font:500 11px var(--mono);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 9px;opacity:.85;pointer-events:none}
 
 .ptr{position:fixed;top:10px;left:50%;transform:translate(-50%,0);background:var(--ink);color:var(--bg);font:500 13px var(--mono);padding:8px 16px;border-radius:99px;z-index:20;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;white-space:nowrap}
 .tools{gap:8px}

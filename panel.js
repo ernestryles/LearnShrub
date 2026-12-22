@@ -1,6 +1,6 @@
 /* On-screen FM-1 panel. Elements carry tokens; Panel.show() lights them up. */
 (function(){
-var W=1000,H=470;
+var W=1000,H=520;
 var NOTES=['F','F#','G','G#','A','A#','B','C','C#','D','D#','E','F','F#','G','G#','A','A#','B','C','C#','D','D#','E','F','F#','G'];
 var DEF={h:'HOME',sub:'CATEGORY \u00b7 PRESET',labels:['CUTOFF','RES','A POS','B POS']};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -30,23 +30,24 @@ function build(){
   }
   s+='</g>';
   for(var k=0;k<4;k++) s+=knob(616+k*100,78,26,'KNOB '+(k+1),'k'+(k+1)+' knobs','k'+(k+1));
-  var r1=['FX','SCL','ENV','LFO','EDIT','GLO'],r2=['HOME','SAVE','ARP','SEQ','PLAY','REC'];
+  var r1=['FX','SEL','ENV','LFO','EDIT','GLO'],r2=['HOME','SAVE','ARP','SEQ','PLAY','REC'];
   r1.forEach(function(n,c){s+=btn(580+c*66,166,58,36,n,n.toLowerCase()+' buttons',n.toLowerCase())});
   r2.forEach(function(n,c){s+=btn(580+c*66,222,58,36,n,n.toLowerCase()+' buttons',n.toLowerCase())});
-  // keys
-  var X0=20,KW=60,Y0=322,wi=-1,bi=0,whites='',blacks='';
+  // keys: rounded like the real FM-1. Upper row = sharps/flats, lower row = natural notes.
+  var X0=20,KW=60,YB=410,HB=96,YT=324,HT=68,wi=-1,bi=0,whites='',blacks='';
   for(var i=0;i<27;i++){
     var n=NOTES[i],oct=i<7?3:(i<19?4:5),grp=(i<19?'seqkeys':'drumkeys');
     if(n.indexOf('#')<0){
       wi++;
       var t='keys keys-white key'+i+' w'+(wi+1)+' n:'+n+' '+grp;
       var lab=n+((n==='C'||i===0)?oct:'');
-      whites+='<g class="el key wk" data-t="'+t+'" data-id="key'+i+'"><rect class="shape" x="'+(X0+wi*KW+1)+'" y="'+Y0+'" width="'+(KW-2)+'" height="136" rx="5"/><text class="kl" x="'+(X0+wi*KW+KW/2)+'" y="'+(Y0+124)+'">'+lab+'</text></g>';
+      var kx=X0+wi*KW+2,kcx=X0+wi*KW+KW/2;
+      whites+='<g class="el key wk" data-t="'+t+'" data-id="key'+i+'"><rect class="shape" x="'+kx+'" y="'+YB+'" width="'+(KW-4)+'" height="'+HB+'" rx="27"/><rect class="slot" x="'+(kcx-2)+'" y="'+(YB+18)+'" width="4" height="40" rx="2"/><text class="kl" x="'+kcx+'" y="'+(YB+HB-14)+'">'+lab+'</text></g>';
     } else {
       bi++;
       var cx=X0+(wi+1)*KW;
       var t2='keys keys-black key'+i+' b'+bi+' n:'+n+' '+grp;
-      blacks+='<g class="el key bk" data-t="'+t2+'" data-id="key'+i+'"><rect class="shape" x="'+(cx-20)+'" y="'+Y0+'" width="40" height="84" rx="4"/></g>';
+      blacks+='<g class="el key bk" data-t="'+t2+'" data-id="key'+i+'"><rect class="shape" x="'+(cx-23)+'" y="'+YT+'" width="46" height="'+HT+'" rx="23"/><rect class="slot" x="'+(cx-2)+'" y="'+(YT+14)+'" width="4" height="30" rx="2"/></g>';
     }
   }
   s+=whites+blacks+'</svg>';

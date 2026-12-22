@@ -103,6 +103,8 @@ b{font-weight:600}
 .lmain>.card{flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
 .card h2{font-size:26px;margin:8px 0 10px}.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.tipbox{margin-top:14px;background:var(--do-bg);border-left:4px solid var(--do);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.45}
+.tipbox b{display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--do);margin-bottom:2px}
 .card .big{font-size:19px;line-height:1.5}
 .tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.12em;color:var(--c);}
 .tag.do{color:var(--do)}
@@ -164,15 +166,16 @@ b{font-weight:600}
 .knob .hit{fill:transparent}
 .lbl{font:500 13px var(--mono);fill:var(--hwl);text-anchor:middle;letter-spacing:.04em}.lbl.in{font-size:14px}
 .btn .shape{fill:#434c4e;stroke:#5c676a;stroke-width:2}
-.wk .shape{fill:#f4f2ea;stroke:#a9a79e;stroke-width:2}.bk .shape{fill:#14181a;stroke:#000;stroke-width:2}
+.wk .shape{fill:#f4f2ea;stroke:#a9a79e;stroke-width:2}.bk .shape{fill:#454e51;stroke:#8d989b;stroke-width:2}
+.slot{fill:#8c8a82;opacity:.55}.bk .slot{fill:#12171a;opacity:.85}.hl .slot{opacity:.9}
 .kl{font:500 14px var(--mono);fill:#6a6e69;text-anchor:middle}
 .el{transition:opacity .2s}
-.dim .el{opacity:.38}.dim .el.hl,.dim .disp.hl{opacity:1}
+.dim .el{opacity:.38}.dim .bk{opacity:.7}.dim .el.hl,.dim .disp.hl{opacity:1}
 .dim.scr .disp{opacity:1}
 .tapmode .el{cursor:pointer}
 .tapmode .el:hover .shape{stroke:var(--amb);stroke-width:4}
 .hl .shape{stroke:var(--amb)!important;stroke-width:5!important;animation:glow 1.3s ease-in-out infinite}
-.hl.wk .shape{fill:#ffe9c9!important}.hl.bk .shape{fill:#6a3a12!important}
+.hl.wk .shape{fill:#ffe9c9!important}.hl.bk .shape{fill:#c4691c!important}
 .hl.btn .shape{fill:#6a4d2a!important}
 @keyframes glow{50%{stroke-width:9;stroke:#ffd09a}}
 .el.good .shape{stroke:#59d58c!important;stroke-width:6!important;animation:none!important}.el.good.wk .shape{fill:#d8f5e3!important}

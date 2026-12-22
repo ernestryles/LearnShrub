@@ -2,6 +2,14 @@
 var UNITS=(window.UNITS||[]).slice().sort(function(a,b){return a.id<b.id?-1:1});
 var LESSONS=[];
 UNITS.forEach(function(u,ui){u.n=ui+1;u.lessons.forEach(function(l){l.unit=u;LESSONS.push(l)})});
+var FIXES=[
+ {t:'No sound at all',l:['Turn {{MASTER}} up (the caret on the meter shows where it is)','If KEY is set, OUT OF KEY on SEL page 2 may be on MUTE, which silences keys outside the scale','The preset\u2019s LEVEL is on the GLOBAL page (press {{GLO}} twice)']},
+ {t:'Chords only play one note',l:['Chord type: each preset brings its own chord unless ARP+SCALE is GLOBAL. On {{SEL}} page 1 check CHORD is not OFF, and with it on, a black key picks the type (the lowest, F#, is ROOT: single notes)','MONO: {{GLO}}, VOICING page 1, {{KNOB 1}}. Turn it off','Voices: the VOICING page shows how many notes fit, such as POLY, 7 NOTES. At 1 NOTE, lower unison VOICES on OSC A and OSC B','GLOBAL > QUALITY set to DRAFT plays more notes from a poly sound','Press {{SAVE}} to keep the change']},
+ {t:'Big chords drop notes',l:['All notes and unison voices share a pool of 16 voices','Lower unison VOICES, or try QUALITY = DRAFT on GLOBAL']},
+ {t:'My edits disappeared',l:['Turning {{PRESETS}} after an edit says EDITED / TURN AGAIN. Turning again throws the edits away','Press {{SAVE}} first to keep them']},
+ {t:'SAVED, NO LANES or THINNED',l:['The sequences did not fit in the preset\u2019s slot (about 1 KB)','Record fewer, slower knob moves, or shorter lanes, and save again']},
+ {t:'Chords record one note at a time',l:['A NOTES lane plays one note at a time. Hold {{SEQ}} + {{ENV}} to make the lane POLY first']}
+];
 var KEY='fm1-shrub-lessons-v1';
 var S={done:{},xp:0,streak:0,last:'',all:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
@@ -64,6 +72,7 @@ function renderPath(){
       });
       h+='</section>';
     });
+    h+='<section class="csec u-o" data-u="1"><h3>If something\u2019s off</h3>'+FIXES.map(function(x){return'<div class="citem"><h4>'+esc(x.t)+'</h4><ul>'+x.l.map(function(r){return'<li>'+fmt(r)+'</li>'}).join('')+'</ul></div>'}).join('')+'</section>';
     h+='</div>';
   }
   h+='<div class="ver" aria-label="App version">'+esc(window.APP_VERSION||'')+'</div>';
@@ -107,6 +116,7 @@ function renderStep(){
     run.pool=shuffle(s.items.map(function(t,i){return{t:t,i:i}}));
     h+='<span class="tag">PUT IN ORDER</span><p class="big">'+fmt(s.q)+'</p><ol class="slots" id="slots"></ol><div class="pool" id="pool"></div>';
   }
+  if(s.tip&&(s.k==='learn'||s.k==='do'))h+='<aside class="tipbox"><b>TIP</b>'+fmt(s.tip)+'</aside>';
   h+='</section></main>';
   h+='<footer class="foot" id="foot"><div class="fb" id="fb" aria-live="polite"></div><div class="fa"><button class="ghost" id="skip" data-a="skip" hidden>Skip</button><button class="primary" id="main" data-a="main"></button></div></footer>';
   app.className='lesson';

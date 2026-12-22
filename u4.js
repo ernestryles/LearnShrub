@@ -21,19 +21,19 @@ lessons:[
 recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\u201316, black keys = drums','Kick 1/5/9/13, clap 5/13, hats on the off-beats']},
 
 {id:'l12', title:'Make it groove', icon:'≋', xp:100, steps:[
- {k:'learn', title:'Sound and step edit', hl:['scl'], screen:{h:'DRUMS', sub:'SOUND view', labels:['TUNE','SNAP','FM-RING','DECAY']},
-  text:['Tap {{SCL}} on the drum page to switch the four knobs between **SOUND** (the selected drum\u2019s own settings) and **STEP EDIT** (STEP, VELO for loudness, CHANCE, TEMPO).',
+ {k:'learn', title:'Sound and step edit', hl:['sel'], screen:{h:'DRUMS', sub:'SOUND view', labels:['TUNE','SNAP','FM-RING','DECAY']},
+  text:['Tap {{SEL}} on the drum page to switch the four knobs between **SOUND** (the selected drum\u2019s own settings) and **STEP EDIT** (STEP, VELO for loudness, CHANCE, TEMPO).',
         'Each drum has four sound knobs. Kick: TRANS, PITCH, BEND, DECAY. Snare: TUNE, SNAP, FM-RING, DECAY. Hats: TUNE, METAL, TONE, DECAY.']},
  {k:'do', text:'Select the kick and turn its four knobs one at a time while the beat plays.', hl:['k1','k2','k3','k4','play'],
   expect:'PITCH tunes it, DECAY changes the tail, BEND adds a pitch drop.'},
- {k:'learn', title:'Accents, mutes, kits', hl:['scl','presets','keys-white'],
-  text:['Hold {{SCL}} and tap a white key to **accent** that step so it hits harder. Hold {{SCL}} and tap a black key to **mute** that drum. You can also mute the selected drum with {{SEQ}} + {{FX}}.',
-        'Hold {{SCL}} and turn {{PRESETS}} to load one of six kits: **CLASSIC, 808, 909, ELECTRO, LO-FI, TECHNO**. Hold {{SCL}} and turn {{ALGORITHM}} for a random beat.']},
- {k:'do', text:'Hold {{SCL}} and turn {{PRESETS}} through the kits while the beat plays.', hl:['scl','presets'],
+ {k:'learn', title:'Accents, mutes, kits', hl:['sel','presets','keys-white'],
+  text:['Hold {{SEL}} and tap a white key to **accent** that step so it hits harder. Hold {{SEL}} and tap a black key to **mute** that drum. You can also mute the selected drum with {{SEQ}} + {{FX}}.',
+        'Hold {{SEL}} and turn {{PRESETS}} to load one of six kits: **CLASSIC, 808, 909, ELECTRO, LO-FI, TECHNO**. Hold {{SEL}} and turn {{ALGORITHM}} for a random beat.']},
+ {k:'do', text:'Hold {{SEL}} and turn {{PRESETS}} through the kits while the beat plays.', hl:['sel','presets'],
   expect:'The rhythm stays; only the sounds change.'},
- {k:'do', text:'Hold {{SCL}} and tap a few hat steps to accent them.', hl:['scl','keys-white'],
+ {k:'do', text:'Hold {{SEL}} and tap a few hat steps to accent them.', hl:['sel','keys-white'],
   expect:'Those hits stand out. The hats start to groove instead of tick.'},
- {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SCL + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
+ {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SEL + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
  {k:'learn', title:'P-locks and chance', hl:['keys-white','select','octm'],
   text:['Normally a drum sounds the same on every step. A **p-lock** changes a drum\u2019s sound on one step only. Hold a white step key and turn **K1\u2013K4**. Hold a step and turn {{SELECT}} to set that step\u2019s **chance** (for example 50%). Hold a step and press {{OCT\u2212}} to clear its locks.',
         'Both make a short loop feel less repetitive.']},
@@ -45,7 +45,7 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'learn', title:'Finger drumming', hl:['seq','home','rec'],
   text:['In **LIVE PADS** (Hold SEQ + HOME again) each key plays a drum. Press {{REC}} while the pattern runs and your hits are recorded, snapped to 1/16.']}
 ],
-recap:['SCL on drum page: SOUND \u2194 STEP EDIT','Hold SCL + white key = accent; + black key = mute','Hold SCL + PRESETS = kits; hold a step + knobs = p-lock']},
+recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock']},
 
 {id:'l13', title:'A 303 bassline', icon:'∿', xp:100, steps:[
  {k:'learn', title:'A second synth for bass', hl:['seq','glo'],
@@ -54,11 +54,11 @@ recap:['SCL on drum page: SOUND \u2194 STEP EDIT','Hold SCL + white key = accent
  {k:'do', text:'In the SEQ screen select an empty lane. Hold {{SEQ}} and press {{GLO}}.', hl:['seq','glo'],
   expect:'The lane turns **orange**. While it is selected on the SEQ page, the keys play the bass voice.'},
  {k:'quiz', q:'How can you tell a lane is a BASS lane?', opts:['It turns orange','It turns green','It is longer','It is muted'], a:0, why:'BASS lanes are orange. NOTES and POLY lanes keep the normal color.'},
- {k:'do', text:'Hold {{SCL}} and turn {{ALGORITHM}} to the right. Keep going until a line sits well with your kick.', hl:['scl','algorithm'],
+ {k:'do', text:'Hold {{SEL}} and turn {{ALGORITHM}} to the right. Keep going until a line sits well with your kick.', hl:['sel','algorithm'],
   expect:'A random bassline appears in your scale each time you turn.'},
- {k:'learn', title:'Density and style', hl:['scl','k1','k2','algorithm'],
-  text:['While holding {{SCL}}, **K1 sets density** (25\u2013100%, how many steps have notes) and **K2 sets the style**: CLASSIC, CHICAGO, TECHNO, HYPNOTIC, FUNK or MINIMAL. Turning {{ALGORITHM}} left also changes the style. A quick tap of {{SCL}} still opens the scale page.']},
- {k:'do', text:'Hold {{SCL}} and lower density with {{KNOB 1}}, then change the style with {{KNOB 2}}. Generate again.', hl:['scl','k1','k2'],
+ {k:'learn', title:'Density and style', hl:['sel','k1','k2','algorithm'],
+  text:['While holding {{SEL}}, **K1 sets density** (25\u2013100%, how many steps have notes) and **K2 sets the style**: CLASSIC, CHICAGO, TECHNO, HYPNOTIC, FUNK or MINIMAL. Turning {{ALGORITHM}} left also changes the style. A quick tap of {{SEL}} still opens the scale page.']},
+ {k:'do', text:'Hold {{SEL}} and lower density with {{KNOB 1}}, then change the style with {{KNOB 2}}. Generate again.', hl:['sel','k1','k2'],
   expect:'Lower density leaves more space; higher is busier. Each style has its own feel.'},
  {k:'do', text:'With the line playing, hold {{SEQ}} and press {{EDIT}}. Slowly sweep the knobs.', hl:['seq','edit','k1','k2','k3','k4'], screen:{h:'BASS', sub:'SEQ + EDIT', labels:['BASS CUT','RES','ENV','DCY']},
   expect:'More RES and ENV make each note wow and squelch. Shorter DCY makes notes snappier. Sweeping these live is the classic acid performance.'},
@@ -67,5 +67,5 @@ recap:['SCL on drum page: SOUND \u2194 STEP EDIT','Hold SCL + white key = accent
   text:['Notes that overlap slide into each other over the **GLD** time (**BASS GLD**, on the fourth SUB/NOISE page next to BASS LVL and BASS OUT).',
         'A note with **velocity above 100** counts as an accent: it hits harder and opens the filter further. The keys always send 100, so played notes are never accented. Raise a note\u2019s VELO in the lane\u2019s edit view, or let the random generator place accents for you.']}
 ],
-recap:['Hold SEQ + GLO = BASS lane (orange)','Hold SCL + ALGORITHM = random bassline; K1 density, K2 style','Hold SEQ + EDIT = BASS CUT, RES, ENV, DCY']}
+recap:['Hold SEQ + GLO = BASS lane (orange)','Hold SEL + ALGORITHM = random bassline; K1 density, K2 style','Hold SEQ + EDIT = BASS CUT, RES, ENV, DCY']}
 ]});

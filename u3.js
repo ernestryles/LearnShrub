@@ -52,13 +52,13 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
         'Press REC, PLAY or leave the page to finish.']},
  {k:'do', text:'Place a few notes with GATE low, then a few with GATE high. Press {{PLAY}}.', hl:['k3','play'],
   expect:'Short notes bounce, long notes slide into each other.'},
- {k:'learn', title:'Swing, transpose, mute', hl:['seq','k1','scl','fx'],
+ {k:'learn', title:'Swing, transpose, mute', hl:['seq','k1','sel','fx'],
   text:['Hold {{SEQ}} + {{KNOB 1}}: **SWING**, 50\u201375%. At 50% the timing is straight; higher pushes every other step later for a shuffle.',
-        'Hold {{SEQ}} and press {{SCL}} to **transpose**. The screen says TRANSPOSE SEQ and the keys stop playing notes: each key moves the sequence up or down by its distance from the middle F, and the middle F puts it back. It takes hold at each lane\u2019s next note, so you can play a chord progression under a running pattern with one finger. Turn {{ALGORITHM}} to commit the change into the notes.',
+        'Hold {{SEQ}} and press {{SEL}} to **transpose**. The screen says TRANSPOSE SEQ and the keys stop playing notes: each key moves the sequence up or down by its distance from the middle F, and the middle F puts it back. It takes hold at each lane\u2019s next note, so you can play a chord progression under a running pattern with one finger. Turn {{ALGORITHM}} to commit the change into the notes.',
         'Hold {{SEQ}} + {{FX}} to **mute** a lane. Nothing is deleted.']},
  {k:'quiz', q:'Which combination mutes the selected lane without deleting it?', opts:['SEQ + OCT\u2212','SEQ + FX','SEQ + ARP','SEQ + GLO'], a:1, why:'SEQ + FX mutes or unmutes. Muting is how you build up and break down a track.'},
  {k:'learn', title:'Slides between notes', hl:['glo'],
   text:['For bassline slides go to {{GLO}} and open VOICING. Turn **MONO** on, **LEGATO** on, raise **GLIDE** and switch **ALWAYS** on. Overlapping notes now slide into each other. Set GLIDE to zero to switch it off.']}
 ],
-recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SCL transpose (ALGORITHM commits)']}
+recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SEL transpose (ALGORITHM commits)']}
 ]});

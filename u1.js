@@ -6,7 +6,8 @@ lessons:[
   text:['The FM-1 has **7 endless knobs plus the MASTER knob**, **14 buttons** and **27 keys**. Every SHRUB feature is some combination of these, so the tour starts here.',
         'In this lesson you will turn it up, browse sounds, and jump between sound banks.']},
  {k:'do', text:'Hold down any key. While you hold it, turn {{MASTER}} to the right, then back to the left.', hl:['master','keys'],
-  expect:'The note gets louder as you turn right and quieter as you turn left. Leave it at a comfortable level.'},
+  expect:'The note gets louder as you turn right and quieter as you turn left. Leave it at a comfortable level.',
+  tip:'No sound at all? Check {{MASTER}} first. If a scale is set, OUT OF KEY may be on MUTE (you meet it in Stay in key). The preset\u2019s LEVEL is on the GLOBAL page.'},
  {k:'tap', q:'Tap the knob that sets the overall volume.', ans:['master'], why:'MASTER is the volume for the whole instrument.'},
  {k:'learn', title:'Presets are saved sounds', hl:['presets'], screen:{h:'HOME', sub:'category · preset name', labels:['CUTOFF','RES','A POS','B POS']},
   text:['A preset is a complete saved sound. There are **128 slots**. Slots 1\u2013100 are factory sounds. Slots 101\u2013128 are INIT slots: plain starting sounds that are yours to fill.',
@@ -25,7 +26,7 @@ recap:['MASTER = volume','PRESETS browses; the sound loads when you stop turning
 
 {id:'l2', title:'Buttons, pages and knobs', icon:'▦', xp:70, steps:[
  {k:'learn', title:'One pattern for every screen', hl:['buttons'],
-  text:['A **section button** (FX, SCL, ENV, LFO, EDIT, GLO, ARP, SEQ) opens one area of the synth. Each area has **parts**. Each part has **pages**. Each page puts four settings on {{KNOB 1}}\u2013{{KNOB 4}}.',
+  text:['A **section button** (FX, SEL, ENV, LFO, EDIT, GLO, ARP, SEQ) opens one area of the synth. Each area has **parts**. Each part has **pages**. Each page puts four settings on {{KNOB 1}}\u2013{{KNOB 4}}.',
         'So every instruction in SHRUB boils down to: go to this part, this page, turn this knob.']},
  {k:'do', text:'Press {{EDIT}} once and read the header at the top of the screen. Press {{EDIT}} again and read it again. Keep going until it loops back to the first one.', hl:['edit'],
   screen:{h:'OSC A', sub:'EDIT, part 1', labels:['WT POS','WARP','AMOUNT','LEVEL']},

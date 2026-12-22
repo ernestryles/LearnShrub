@@ -50,6 +50,72 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function fmt(s){return esc(s).replace(/\{\{([^}]+)\}\}/g,'<kbd>$1</kbd>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 
+/* ---------- refresher: offered 12+ hours after the last lesson, with a night in between ----------
+   Why: Bell, Kawadri, Simone & Wiseheart (2014), Memory: a 12-hour gap that includes sleep works about as well as 24 hours.
+   Cepeda et al. (2009): a one-day gap beats restudying right away.
+   S.at = when the last lesson was finished, S.sess = lesson ids since the last refresher,
+   S.slips = "lessonId:step" questions missed in it, S.ref = the S.at already refreshed or skipped */
+var REST=12*3600e3,REFN=5;
+function nightOf(t){return today(new Date(t-4*3600e3))} /* a new day starts at 4am, so a late session is still the same day */
+function rested(){var n=Date.now();return n-S.at>=REST&&nightOf(n)!==nightOf(S.at)}
+if(!S.at&&S.last){ /* progress saved before v0.9: assume the evening of the last active day */
+  var ld=S.last.split('-');S.at=+new Date(+ld[0],ld[1]-1,+ld[2],22);
+  S.sess=LESSONS.filter(function(l){return S.done[l.id]}).slice(-3).map(function(l){return l.id});
+}
+function lessonById(id){return LESSONS.filter(function(x){return x.id===id})[0]}
+function logLesson(l,slips){
+  if(!S.at||S.ref===S.at){S.sess=[];S.slips=[]} /* refreshed or skipped: start a new batch */
+  S.sess=(S.sess||[]).filter(function(x){return x!==l.id}).concat(l.id);
+  S.slips=(S.slips||[]).filter(function(x){return x.split(':')[0]!==l.id}).concat(slips);
+  S.at=Date.now();
+}
+function questionsOf(id){
+  var l=lessonById(id);if(!l)return[];
+  return l.steps.map(function(s,i){return{s:s,n:i,re:false,lid:id}}).filter(function(q){return/^(quiz|tap|order)$/.test(q.s.k)});
+}
+function refQs(){
+  if(!S.at||!S.sess||!S.sess.length)return[];
+  var slips=S.slips||[],isSlip=function(q){return slips.indexOf(q.lid+':'+q.n)>=0};
+  /* missed questions first, then one per lesson in turn; top up from earlier lessons if there are too few */
+  function spread(ids){
+    var ls=ids.map(function(id){return shuffle(questionsOf(id).filter(function(q){return!isSlip(q)}))}),out=[],more=true;
+    for(var i=0;more;i++){more=false;ls.forEach(function(q){if(q[i]){out.push(q[i]);more=true}})}
+    return out;
+  }
+  var out=[];S.sess.forEach(function(id){out=out.concat(questionsOf(id).filter(isSlip))});
+  out=out.concat(spread(shuffle(S.sess)));
+  if(out.length<3){
+    var older=LESSONS.filter(function(l){return S.done[l.id]&&S.sess.indexOf(l.id)<0}).reverse().map(function(l){return l.id});
+    out=out.concat(spread(older).slice(0,3-out.length));
+  }
+  return shuffle(out.slice(0,REFN));
+}
+function refDue(){return!!(S.at&&S.ref!==S.at&&rested()&&refQs().length)}
+function refCard(){
+  var n=refQs().length;
+  var names=S.sess.map(function(id){var l=lessonById(id);return l?esc(l.title):''}).filter(Boolean);
+  if(names.length>3)names=names.slice(-3).concat('and more');
+  if(S.sess.reduce(function(a,id){return a+questionsOf(id).length},0)<3&&n>1)names.push('and earlier lessons');
+  return'<section class="card refc"><h2>Quick refresher</h2><p>'+n+' question'+(n===1?'':'s')+' on your recent lessons:</p><ul>'+names.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="fa"><button class="ghost" data-a="refskip">Skip</button><button class="primary" data-a="ref">Start</button></div></section>';
+}
+function startRefresher(){
+  run={l:{title:'Quick refresher',unit:{color:'g'}},review:true,q:refQs(),i:0,miss:0,missed:[],screen:null,st:'ready',lastScreen:null};
+  run.total=run.q.length;view='lesson';renderStep();
+}
+function finishRefresher(){
+  top0();
+  var right=run.total-run.missed.length;
+  S.ref=S.at;S.xp+=20;bumpStreak();save();SFX.play('done');
+  var ids=run.missed.map(function(q){return q.lid}).filter(function(x,i,a){return a.indexOf(x)===i});
+  var nxt=LESSONS.filter(function(l,i){return!S.done[l.id]&&unlocked(i)})[0];
+  app.className='';
+  app.innerHTML='<div class="finish u-g"><div class="medal" aria-hidden="true">\u2713</div><h2>Refresher done</h2><p class="sub">'+(ids.length?'Redo a lesson below, or carry on.':'You remembered all of it.')+'</p>'+
+   '<div class="stats"><div><b>'+right+'/'+run.total+'</b><small>first try</small></div><div><b>+20</b><small>XP</small></div><div><b>'+liveStreak()+'</b><small>day streak</small></div></div>'+
+   (ids.length?'<div class="card recap"><h3>Worth another look</h3><div class="redo">'+ids.map(function(id){return'<button class="ghost" data-a="open" data-l="'+id+'">'+esc(lessonById(id).title)+'</button>'}).join('')+'</div></div>':'')+
+   '<div class="fa col">'+(nxt?'<button class="primary" data-a="open" data-l="'+nxt.id+'">Next: '+esc(nxt.title)+'</button>':'')+'<button class="ghost" data-a="quit">Back to path</button></div></div>';
+  view='finish';
+}
+
 function unlocked(i){return S.all||i===0||!!S.done[LESSONS[i-1].id]}
 var view='path',tab='learn',run=null,confirmReset=false;
 
@@ -64,6 +130,7 @@ function renderPath(){
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){
     h+='<div class="overall"><div class="bar"><i style="width:'+Math.round(doneN/LESSONS.length*100)+'%"></i></div><span>'+doneN+' of '+LESSONS.length+' lessons</span></div>';
+    if(refDue())h+=refCard();
     var idx=0,cur=-1;
     for(var i=0;i<LESSONS.length;i++){if(!S.done[LESSONS[i].id]&&unlocked(i)){cur=i;break}}
     UNITS.forEach(function(u){
@@ -171,7 +238,7 @@ function feedback(kind,title,body){
 }
 function requeue(){
   var it=curStep();run.miss++;
-  if(!it.re){run.q.push({s:it.s,n:it.n,re:true})}
+  if(!it.re){(run.missed=run.missed||[]).push(it);run.q.push({s:it.s,n:it.n,lid:it.lid,re:true})}
 }
 function onTap(toks,el){
   if(run.st!=='ready')return;
@@ -224,10 +291,11 @@ function next(){
   renderStep();
 }
 function finish(){
+  if(run.review)return finishRefresher();
   top0();
   var l=run.l,starsN=run.miss===0?3:(run.miss<=2?2:1),first=!S.done[l.id];
   var gain=first?l.xp:10;
-  S.xp+=gain;bumpStreak();
+  S.xp+=gain;bumpStreak();logLesson(l,(run.missed||[]).map(function(q){return l.id+':'+q.n}));
   var prev=S.done[l.id];
   if(!prev||starsN>prev.stars)S.done[l.id]={stars:starsN};
   save();SFX.play('done');
@@ -247,6 +315,8 @@ document.addEventListener('click',function(e){
   if(a==='upd'){refreshApp();return}
   if(a==='tab'){tab=t.getAttribute('data-v');renderPath();return}
   if(a==='open'){if(t.disabled)return;startLesson(t.getAttribute('data-l'));return}
+  if(a==='ref'){startRefresher();return}
+  if(a==='refskip'){S.ref=S.at;save();renderPath();return}
   if(a==='all'){S.all=t.checked;save();renderPath();return}
   if(a==='reset'){if(!confirmReset){confirmReset=true;renderPath();setTimeout(function(){if(confirmReset){confirmReset=false;if(view==='path')renderPath()}},4000);return}
     S={done:{},xp:0,streak:0,last:'',all:false,mute:S.mute};save();confirmReset=false;renderPath();return}
@@ -267,6 +337,8 @@ document.addEventListener('click',function(e){
     } else next();
   }
 });
+/* a home-screen app can stay open overnight: offer the refresher when it comes back into view */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&view==='path'&&tab==='learn'&&refDue()&&!document.querySelector('.refc'))renderPath()});
 document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('lmain')){var o=e.target.querySelector('.more');if(o&&e.target.scrollTop>4)o.remove()}},true);
 document.addEventListener('keydown',function(e){
   if(e.key==='/'&&view==='path'&&tab==='cheat'){var f=document.getElementById('flt');if(f&&document.activeElement!==f){e.preventDefault();f.focus()}}

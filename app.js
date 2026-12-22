@@ -59,7 +59,7 @@ function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'\u2605':'\u2606';return s
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.62</p></div></div>'+
+  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.63</p></div></div>'+
    '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){
@@ -280,18 +280,22 @@ function showPtr(text,prog,dy){var e=ptrEl();e.textContent=text;e.style.opacity=
 function hidePtr(){var e=document.getElementById('ptr');if(e){e.style.opacity=0;e.style.transform='translate(-50%,0)'}}
 function refreshApp(){
   if(refreshing)return;refreshing=true;
-  showPtr('Updating\u2026',1);
+  showPtr('Checking for updates\u2026',1);
   var files=(window.APP_FILES||[]).concat(['sw.js']);
   /* probe with a unique URL so a saved offline copy can't answer: proves we really reached the server */
-  fetch('version.js?t='+Date.now(),{cache:'reload'}).then(function(r){if(!r.ok)throw new Error('probe')})
-  .then(function(){return Promise.all(files.map(function(f){return fetch(f,{cache:'reload'}).then(function(r){if(!r.ok)throw new Error(f)})}))})
+  fetch('version.js?t='+Date.now(),{cache:'reload'}).then(function(r){if(!r.ok)throw new Error('probe');return r.text()})
+  .then(function(t){
+    var m=/APP_VERSION\s*=\s*'([^']+)'/.exec(t);
+    if(m&&m[1]===window.APP_VERSION){var e=new Error('latest');e.latest=true;throw e}
+    showPtr('Updating'+(m?' to '+m[1]:'')+'\u2026',1);
+    return Promise.all(files.map(function(f){return fetch(f,{cache:'reload'}).then(function(r){if(!r.ok)throw new Error(f)})}))})
   .then(function(){
     var p=[];
     if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
     if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}));
     return Promise.all(p);
   })
-  .then(function(){location.reload()},function(){refreshing=false;showPtr('Can\u2019t reach the server. Are you offline?',1);setTimeout(hidePtr,2800)});
+  .then(function(){location.reload()},function(e){refreshing=false;showPtr(e&&e.latest?'You\u2019re on the latest version ('+window.APP_VERSION+')':'Can\u2019t reach the server. Are you offline?',1);setTimeout(hidePtr,2800)});
 }
 scroller.addEventListener('touchstart',function(e){ty=(view==='path'&&!refreshing&&scroller.scrollTop<=0&&e.touches.length===1)?e.touches[0].clientY:null;dyNow=0},{passive:true});
 scroller.addEventListener('touchmove',function(e){

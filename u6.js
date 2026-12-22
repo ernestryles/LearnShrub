@@ -6,8 +6,8 @@ lessons:[
   text:['Oscillators make the raw tone. SHRUB\u2019s are **wavetable** oscillators: each plays one of **72 wavetables** (or ADDITIVE), a set of related waveforms in a row. **WT POS** moves through them. **Warp modes** bend the waveform further.',
         'Page 2: VOICES (copies stacked together), DETUNE (spreads them out of tune for a wide sound), BLEND, WIDTH. Page 3: OCT, SEMI, FINE, RANGE. Page 4: PAN, PHASE, RAND.']},
  {k:'do', text:'On OSC A audition wavetables with {{ALGORITHM}} and sweep {{KNOB 1}} (WT POS).', hl:['edit','algorithm','k1'], expect:'The character changes as you move.'},
- {k:'do', text:'Press {{SELECT}} to page 2. Raise VOICES and DETUNE.', hl:['select','k1','k2'], expect:'One thin tone becomes a wide, shimmering one.',
-  tip:'Every unison voice uses one of 16 shared voices. At 8 VOICES on both oscillators only a few notes fit, so big chords may drop notes. Check the notes readout on the VOICING page (POLY, 7 NOTES).'},
+ {k:'do', text:'Turn {{SELECT}} to page 2. Raise VOICES with {{KNOB 1}} and DETUNE with {{KNOB 2}}.', hl:['select','k1','k2'], expect:'One thin tone becomes a wide, shimmering one.',
+  tip:'The FM-1 can only make 16 voices at once, and every copy you stack uses one. Turn VOICES up high and big chords start dropping notes. To see how many notes still fit, press {{GLO}} once: the VOICING screen shows something like POLY, 7 NOTES.'},
  {k:'do', text:'Press {{EDIT}} for OSC B. Bring it in an octave lower (page 3, OCT).', hl:['edit','select'], expect:'More body, like a second oscillator doubling underneath.'},
  {k:'do', text:'Press {{EDIT}} until SUB/NOISE. Add some SUB and a touch of NOISE.', hl:['edit'], expect:'SUB adds weight underneath. NOISE adds hiss in seven colors, useful for breath and texture.'},
  {k:'quiz', q:'You want one oscillator to sound wide and thick. What do you raise?', opts:['LEVEL','VOICES and DETUNE','RES','GATE'], a:1, why:'VOICES stacks copies; DETUNE spreads them out of tune.'}
@@ -34,7 +34,10 @@ recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = ne
  {k:'learn', title:'Voicing', hl:['glo'], screen:{h:'VOICING', sub:'GLO page 1', labels:['MONO','LEGATO','GLIDE','ALWAYS']},
   text:['Press {{GLO}} to open **VOICING** (press it again for GLOBAL). **MONO** plays one note at a time, so a mono preset plays only one note of a chord. The page also shows how many notes fit, such as POLY, 7 NOTES: a thick unison patch uses up the 16 shared voices, and one note always plays. **LEGATO** doesn\u2019t restart the envelope when notes overlap. **GLIDE** slides pitch from one note to the next. Page 2 gives every new note a small random offset to CUTOFF, TUNING, PAN or VOLUME, so repeated notes sound less mechanical.']},
  {k:'do', text:'Press {{GLO}} so the screen says VOICING. On a lead, set MONO, LEGATO and GLIDE with {{KNOB 1}} to {{KNOB 3}} and play overlapping notes.', hl:['glo','k1','k2','k3'], screen:{h:'VOICING', sub:'GLO page 1', labels:['MONO','LEGATO','GLIDE','ALWAYS']}, expect:'The pitch slides like a voice.',
-  tip:'Chords only playing one note? MONO is one possible cause. It is {{KNOB 1}} on the VOICING page you are on now. Turn it off and press {{SAVE}} to keep it. Also check the chord type on the SEL page, and if the readout says POLY, 1 NOTE, lower unison VOICES or try QUALITY = DRAFT on GLOBAL.'},
+  tip:{q:'Now chords only play one note', intro:'That is MONO doing its job. To get chords back:', l:[
+   'Turn {{KNOB 1}} on this screen until MONO is off.',
+   'If the screen then says POLY, 1 NOTE, the sound uses too many voices. Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and do the same for OSC B.',
+   'To keep the change, press {{SAVE}}, check the slot, and press {{SAVE}} again.']}},
  {k:'quiz', q:'You want chords to sound looser and more analogue. What do you add?', opts:['A little random TUNE offset','More RES','Faster RATE','A longer GATE'], a:0, why:'Per-note random TUNE makes repeated notes slightly different.'}
 ],
 recap:['Seven FX slots, order matters','VOICING: MONO, LEGATO, GLIDE, ALWAYS']},

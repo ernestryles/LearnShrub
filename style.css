@@ -104,7 +104,9 @@ b{font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
 .card h2{font-size:26px;margin:8px 0 10px}.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
 .tipbox{margin-top:14px;background:var(--do-bg);border-left:4px solid var(--do);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.45}
-.tipbox b{display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--do);margin-bottom:2px}
+.tipbox ol{margin:6px 0 0;padding-left:1.3em}.tipbox li{margin-top:6px}.tipbox p{margin:8px 0 0}
+.tipbox summary{font-weight:700;color:var(--do);cursor:pointer;padding:4px 0}
+.tipbox .tl{display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--do);margin-bottom:2px}
 .card .big{font-size:19px;line-height:1.5}
 .tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.12em;color:var(--c);}
 .tag.do{color:var(--do)}

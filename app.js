@@ -3,12 +3,31 @@ var UNITS=(window.UNITS||[]).slice().sort(function(a,b){return a.id<b.id?-1:1});
 var LESSONS=[];
 UNITS.forEach(function(u,ui){u.n=ui+1;u.lessons.forEach(function(l){l.unit=u;LESSONS.push(l)})});
 var FIXES=[
- {t:'No sound at all',l:['Turn {{MASTER}} up (the caret on the meter shows where it is)','If KEY is set, OUT OF KEY on SEL page 2 may be on MUTE, which silences keys outside the scale','The preset\u2019s LEVEL is on the GLOBAL page (press {{GLO}} twice)']},
- {t:'Chords only play one note',l:['Chord type: each preset brings its own chord unless ARP+SCALE is GLOBAL. On {{SEL}} page 1 check CHORD is not OFF, and with it on, a black key picks the type (the lowest, F#, is ROOT: single notes)','MONO: {{GLO}}, VOICING page 1, {{KNOB 1}}. Turn it off','Voices: the VOICING page shows how many notes fit, such as POLY, 7 NOTES. At 1 NOTE, lower unison VOICES on OSC A and OSC B','GLOBAL > QUALITY set to DRAFT plays more notes from a poly sound','Press {{SAVE}} to keep the change']},
- {t:'Big chords drop notes',l:['All notes and unison voices share a pool of 16 voices','Lower unison VOICES, or try QUALITY = DRAFT on GLOBAL']},
- {t:'My edits disappeared',l:['Turning {{PRESETS}} after an edit says EDITED / TURN AGAIN. Turning again throws the edits away','Press {{SAVE}} first to keep them']},
- {t:'SAVED, NO LANES or THINNED',l:['The sequences did not fit in the preset\u2019s slot (about 1 KB)','Record fewer, slower knob moves, or shorter lanes, and save again']},
- {t:'Chords record one note at a time',l:['A NOTES lane plays one note at a time. Hold {{SEQ}} + {{ENV}} to make the lane POLY first']}
+ {t:'No sound at all',l:[
+  'Volume: turn {{MASTER}} (top-left knob) to the right while holding a key',
+  'Headphone jack: anything plugged in switches the built-in speaker off. Unplug it, or listen through it',
+  'This sound: turn {{PRESETS}} one click, wait a second and try again. If the new sound works, the old one was just quiet or silent',
+  'Speaker switched off: press {{GLO}} until the screen says GLOBAL. Turn {{SELECT}} until the page is PORTS. Turn {{ALGORITHM}} to mark USB LEVEL. If it says SPK OFF, turn {{KNOB 1}} to MASTER']},
+ {t:'One sound is much too quiet',l:[
+  'Press {{GLO}} until the screen says GLOBAL. On the first page, PLAY, turn {{ALGORITHM}} to mark LEVEL, then turn {{KNOB 1}} up',
+  'To keep it, press {{SAVE}}, check the slot, and press {{SAVE}} again']},
+ {t:'Some keys make no sound',l:[
+  'A scale is on and is muting the other keys. Press {{SEL}}, turn {{SELECT}} to page 2, then turn {{KNOB 1}} until OUT OF KEY says CORRECT or THRU']},
+ {t:'Chords only play one note',l:[
+  'Press {{SEL}} and find CHORD on the screen. If it says OFF or ROOT, turn {{KNOB 3}} to TRIAD. Sounds can bring their own chord setting, so this can change when you change preset',
+  'Press {{GLO}} once so the screen says VOICING. If MONO is on, turn {{KNOB 1}} to switch it off',
+  'If VOICING says POLY, 1 NOTE, the sound uses too many voices. Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B']},
+ {t:'Big chords drop notes',l:[
+  'Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B',
+  'Or press {{GLO}} until the screen says GLOBAL, turn {{SELECT}} to the SYSTEM page, turn {{ALGORITHM}} to mark QUALITY, and turn {{KNOB 1}} to DRAFT. You get more notes for slightly rougher sound']},
+ {t:'My changes to a sound disappeared',l:[
+  'After a change, turning {{PRESETS}} shows EDITED / TURN AGAIN. Turning again throws the change away',
+  'To keep a change, press {{SAVE}}, check the slot, and press {{SAVE}} again before you move on']},
+ {t:'It said SAVED, NO LANES',l:[
+  'The sound was saved, but your recorded sequences were too big to fit with it. Shorten or delete a sequence and save again',
+  'SAVED, THINNED means they did fit, with recorded knob moves smoothed a little']},
+ {t:'I recorded chords but only one note plays back',l:[
+  'The lane holds one note at a time. On the SEQ screen, turn {{SELECT}} to an empty lane, hold {{SEQ}} and press {{ENV}} so it says POLY, then record again']}
 ];
 var KEY='fm1-shrub-lessons-v1';
 var S={done:{},xp:0,streak:0,last:'',all:false};
@@ -116,7 +135,7 @@ function renderStep(){
     run.pool=shuffle(s.items.map(function(t,i){return{t:t,i:i}}));
     h+='<span class="tag">PUT IN ORDER</span><p class="big">'+fmt(s.q)+'</p><ol class="slots" id="slots"></ol><div class="pool" id="pool"></div>';
   }
-  if(s.tip&&(s.k==='learn'||s.k==='do'))h+='<aside class="tipbox"><b>TIP</b>'+fmt(s.tip)+'</aside>';
+  if(s.tip&&(s.k==='learn'||s.k==='do'))h+=s.tip.l?'<details class="tipbox"><summary>'+fmt(s.tip.q)+'</summary>'+(s.tip.intro?'<p>'+fmt(s.tip.intro)+'</p>':'')+'<ol>'+s.tip.l.map(function(r){return'<li>'+fmt(r)+'</li>'}).join('')+'</ol>'+(s.tip.end?'<p>'+fmt(s.tip.end)+'</p>':'')+'</details>':'<aside class="tipbox"><span class="tl">TIP</span>'+fmt(s.tip)+'</aside>';
   h+='</section></main>';
   h+='<footer class="foot" id="foot"><div class="fb" id="fb" aria-live="polite"></div><div class="fa"><button class="ghost" id="skip" data-a="skip" hidden>Skip</button><button class="primary" id="main" data-a="main"></button></div></footer>';
   app.className='lesson';

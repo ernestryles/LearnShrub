@@ -18,7 +18,7 @@ lessons:[
   expect:'Each change waits for the bar line, so it always sounds in time.'},
  {k:'learn', title:'Knobs and loops', hl:['seq','k3','glo'],
   text:['Hold {{SEQ}} + {{KNOB 3}} for **PARAMS**. **STAY** leaves the knobs where the lanes\u2019 recordings last moved them. **RETURN** puts them back where they were when you switch sequence or stop.',
-        'In {{GLO}} \u2192 GLOBAL \u2192 PLAY, set **SEQ KEEP** to ON and the running sequence keeps playing when you load a preset that has none. You can browse sounds under your own loop.']},
+        'Press {{GLO}} until the screen says GLOBAL. It is a list: {{ALGORITHM}} moves down the rows and any of the four KNOBs changes the marked row. On the first page (PLAY), set **SEQ KEEP** to ON and the running sequence keeps playing when you load a preset that has none. You can browse sounds under your own loop.']},
  {k:'quiz', q:'You are in sequence 1 and press the key for sequence 2 mid-bar. When does it switch?', opts:['Instantly','At the next bar (or beat, depending on SWITCH)','Only when stopped','Never'], a:1, why:'Switches are timed for you. SWITCH sets BAR, BEAT or 1/16.'}
 ],
 recap:['Hold SEQ + F3\u2013B4 = sequence 1\u201319; + C5\u2013G5 = drum pattern 1\u20138','Copy: hold SEQ, hold key, press an empty key','SEQ twice = SEQ KEYS latch']},

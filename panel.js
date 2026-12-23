@@ -28,7 +28,7 @@ function build(){
     var x=262+i*76;
     s+='<line class="dl" x1="'+x+'" y1="168" x2="'+(x+60)+'" y2="168"/><text id="p-l'+i+'" class="dk" x="'+(x+30)+'" y="196"></text>';
   }
-  s+='</g>';
+  s+='<g id="p-list"></g></g>';
   for(var k=0;k<4;k++) s+=knob(616+k*100,78,26,'KNOB '+(k+1),'k'+(k+1)+' knobs','k'+(k+1));
   var r1=['FX','SEL','ENV','LFO','EDIT','GLO'],r2=['HOME','SAVE','ARP','SEQ','PLAY','REC'];
   r1.forEach(function(n,c){s+=btn(580+c*66,166,58,36,n,n.toLowerCase()+' buttons',n.toLowerCase())});
@@ -84,8 +84,14 @@ function show(o){
     if(on) nodes.push(el);
   });
   var q=function(id){return state.root.querySelector('#'+id)};
-  q('p-h').textContent=sc.h; q('p-sub').textContent=sc.sub;
+  q('p-h').textContent=sc.h; q('p-sub').textContent=sc.list?'':sc.sub;
   for(var i=0;i<4;i++) q('p-l'+i).textContent=(sc.labels&&sc.labels[i])||'';
+  // screen:{h,list:[12 names],cur:n} draws SHRUB's full-screen menu instead of the four labels
+  state.root.classList.toggle('lst',!!sc.list); q('p-h').setAttribute('y',sc.list?64:86);
+  q('p-list').innerHTML=sc.list?sc.list.map(function(t,i){
+    var x=262+(i>5?146:0),y=92+(i%6)*24,on=i===sc.cur;
+    return (on?'<rect class="lc" x="'+(x-8)+'" y="'+(y-17)+'" width="140" height="23" rx="6"/>':'')+'<text class="li'+(on?' on':'')+'" x="'+x+'" y="'+y+'">'+esc(t)+'</text>';
+  }).join(''):'';
   state.root.classList.toggle('scr',!!o.screen);
   // zoom on narrow containers
   var narrow=state.root.clientWidth<600&&!state.tapMode;
@@ -94,6 +100,8 @@ function show(o){
     var all=nodes.slice(); if(o.screen) all.push(state.root.querySelector('.disp'));
     var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
     all.forEach(function(n){try{var b=n.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}catch(e){}});
+    // a list is only readable up close: frame the screen itself, with the SEL button beside it
+    if(sc.list){x0=250;x1=665;y0=70;y1=200}
     if(x1>0){
       var w=Math.max(x1-x0+110,420),h=Math.max(y1-y0+90,w*0.6);
       w=Math.min(w,W);h=Math.min(h,H);

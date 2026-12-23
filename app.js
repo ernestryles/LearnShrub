@@ -122,6 +122,8 @@ var view='path',tab='learn',run=null,confirmReset=false;
 /* ---------- path ---------- */
 var DX=[0,40,64,40,0,-40,-64,-40];
 function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'\u2605':'\u2606';return s}
+/* one shortcut: what to press, what it does. Used in lesson steps (sc:[{k,d}]) and in the cheat sheet (keys.js) */
+function keyRow(r){return'<div class="krow"><b>'+fmt(r.k)+'</b><span>'+fmt(r.d)+'</span></div>'}
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
@@ -150,7 +152,8 @@ function renderPath(){
        '<button class="ghost" data-a="upd">Check for updates</button><button class="ghost" data-a="reset">'+(confirmReset?'Tap again to erase progress':'Reset progress')+'</button></div>'+
        '<p class="fine">These lessons follow the SHRUB guide at shrub.audio/guide. Try each \u201cTry it\u201d step on your own FM-1; the lessons haven\u2019t been tested against hardware.</p>';
   } else {
-    h+='<div class="cheat"><p class="lead">Every lesson\u2019s recap in one place. Press <kbd>/</kbd> or tap the box to filter.</p><input id="flt" type="search" placeholder="Filter, e.g. drums, SEQ, save" aria-label="Filter cheat sheet">';
+    h+='<div class="cheat"><p class="lead">Every shortcut and lesson recap in one place. Press <kbd>/</kbd> or tap the box to filter.</p><input id="flt" type="search" placeholder="Filter, e.g. drums, SEQ, save" aria-label="Filter cheat sheet">';
+    h+='<section class="csec u-g" data-u="1"><h3>Shortcuts</h3>'+(window.KEYS||[]).map(function(g){return'<div class="citem keys"><h4>'+esc(g.t)+'</h4>'+g.l.map(keyRow).join('')+'</div>'}).join('')+'</section>';
     UNITS.forEach(function(u){
       h+='<section class="csec u-'+u.color+'" data-u="1"><h3>'+esc(u.title)+'</h3>';
       u.lessons.forEach(function(l){
@@ -167,7 +170,9 @@ function renderPath(){
   var f=document.getElementById('flt');
   if(f)f.addEventListener('input',function(){
     var q=f.value.toLowerCase().trim();
-    [].forEach.call(app.querySelectorAll('.citem'),function(c){c.hidden=q&&c.textContent.toLowerCase().indexOf(q)<0});
+    [].forEach.call(app.querySelectorAll('.citem'),function(c){c.hidden=q&&c.textContent.toLowerCase().indexOf(q)<0;
+      var tl=c.querySelector('h4').textContent.toLowerCase().indexOf(q)>=0;
+      [].forEach.call(c.querySelectorAll('.krow'),function(r){r.hidden=q&&!tl&&r.textContent.toLowerCase().indexOf(q)<0})});
     [].forEach.call(app.querySelectorAll('.csec'),function(s){s.hidden=!s.querySelector('.citem:not([hidden])')});
   });
 }
@@ -184,7 +189,7 @@ function pan(s){return s.ed?EdPanel:Panel}
 function renderStep(){
   top0();
   var it=curStep(),s=it.s,pct=Math.round(run.i/run.q.length*100);
-  if(s.screen)run.lastScreen=s.screen;
+  if(s.screen&&!s.screen.list)run.lastScreen=s.screen;
   run.st='ready';run.sel=null;run.placed=[];run.taps=0;
   var showPanel=(s.k==='learn'||s.k==='do'||s.k==='tap');
   var h='<div class="lbar"><button class="x" data-a="quit" aria-label="Leave lesson">\u2715</button><div class="bar"><i style="width:'+pct+'%"></i></div><span class="ttl">'+esc(run.l.title)+'</span>'+sndBtn()+'</div>'+
@@ -204,6 +209,7 @@ function renderStep(){
     run.pool=shuffle(s.items.map(function(t,i){return{t:t,i:i}}));
     h+='<span class="tag">PUT IN ORDER</span><p class="big">'+fmt(s.q)+'</p><ol class="slots" id="slots"></ol><div class="pool" id="pool"></div>';
   }
+  if(s.sc)h+='<aside class="scbox"><span class="tl">SHORTCUT'+(s.sc.length>1?'S':'')+'</span>'+s.sc.map(keyRow).join('')+'</aside>';
   if(s.tip&&(s.k==='learn'||s.k==='do'))h+=s.tip.l?'<details class="tipbox"><summary>'+fmt(s.tip.q)+'</summary>'+(s.tip.intro?'<p>'+fmt(s.tip.intro)+'</p>':'')+'<ol>'+s.tip.l.map(function(r){return'<li>'+fmt(r)+'</li>'}).join('')+'</ol>'+(s.tip.end?'<p>'+fmt(s.tip.end)+'</p>':'')+'</details>':'<aside class="tipbox"><span class="tl">TIP</span>'+fmt(s.tip)+'</aside>';
   h+='</section></main>';
   h+='<footer class="foot" id="foot"><div class="fb" id="fb" aria-live="polite"></div><div class="fa"><button class="ghost" id="skip" data-a="skip" hidden>Skip</button><button class="primary" id="main" data-a="main"></button></div></footer>';

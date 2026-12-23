@@ -225,3 +225,14 @@ button,[data-a],.el{touch-action:manipulation}
 .ed .ecab{fill:none;stroke:#c9d2ce;stroke-width:7}.ed .hitl{fill:none;stroke:transparent;stroke-width:40}.ed .body2{fill:#262d2f;stroke:#66736f}
 .ed.dim .el{opacity:.4}.ed.dim .el.hl,.ed.dim .el.lit{opacity:1}
 .ed .hl .ggo{stroke:var(--amb)!important}.ed .hl .shape{stroke-width:4!important}.ed .hl .ecab{stroke-width:9!important}
+
+/* shortcut boxes: lessons and cheat sheet */
+.scbox{margin-top:14px;background:var(--good-bg);border-left:4px solid var(--good);border-radius:10px;padding:10px 14px 12px;font-size:16px;line-height:1.5}
+.scbox .tl{display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--good);margin-bottom:4px}
+.krow b{display:block;font-weight:600}.krow span{display:block;color:var(--ink)}
+.krow+.krow{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.scbox .krow+.krow{border-top-color:color-mix(in srgb,var(--good) 25%,transparent)}
+.citem.keys{font-size:16px;line-height:1.5}.citem.keys h4{margin-bottom:8px}
+
+.lst .dl,.lst .dk{display:none}.lst .dh{font-size:26px}
+.li{font:600 15px var(--mono);fill:#ffb26b}.li.on{fill:#15100b}.lc{fill:#ff9b3d}

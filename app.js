@@ -179,6 +179,8 @@ function startLesson(id){
   view='lesson';renderStep();
 }
 function curStep(){return run.q[run.i]}
+/* steps with ed:{...} show the web editor drawing instead of the FM-1 */
+function pan(s){return s.ed?EdPanel:Panel}
 function renderStep(){
   top0();
   var it=curStep(),s=it.s,pct=Math.round(run.i/run.q.length*100);
@@ -192,9 +194,9 @@ function renderStep(){
   if(s.k==='learn'){
     h+='<span class="tag">LEARN</span>'+(s.title?'<h2>'+esc(s.title)+'</h2>':'')+s.text.map(function(t){return'<p>'+fmt(t)+'</p>'}).join('');
   } else if(s.k==='do'){
-    h+='<span class="tag do">TRY IT ON YOUR FM-1</span><p class="big">'+fmt(s.text)+'</p><div class="expect" id="expect" hidden><span>You should find</span>'+fmt(s.expect||'')+'</div>';
+    h+='<span class="tag do">'+(s.tag||(s.ed?'TRY IT IN THE EDITOR':'TRY IT ON YOUR FM-1'))+'</span><p class="big">'+fmt(s.text)+'</p><div class="expect" id="expect" hidden><span>You should find</span>'+fmt(s.expect||'')+'</div>';
   } else if(s.k==='tap'){
-    h+='<span class="tag">TAP THE PANEL</span><p class="big">'+fmt(s.q)+'</p><p class="hint">Tap the control on the picture above.</p>';
+    h+='<span class="tag">'+(s.ed?'TAP THE PICTURE':'TAP THE PANEL')+'</span><p class="big">'+fmt(s.q)+'</p><p class="hint">Tap the control on the picture above.</p>';
   } else if(s.k==='quiz'){
     run.opts=shuffle(s.opts.map(function(o,i){return{t:o,ok:i===s.a}}));
     h+='<span class="tag">QUESTION</span><p class="big">'+fmt(s.q)+'</p><div class="opts" role="radiogroup">'+run.opts.map(function(o,i){return'<button class="opt" role="radio" aria-checked="false" data-a="opt" data-i="'+i+'">'+fmt(o.t)+'</button>'}).join('')+'</div>';
@@ -208,9 +210,9 @@ function renderStep(){
   app.className='lesson';
   app.innerHTML=h;
   if(showPanel){
-    Panel.mount(document.getElementById('panel'));
+    pan(s).mount(document.getElementById('panel'),s.ed);
     var isTap=s.k==='tap';
-    Panel.show({hl:isTap?[]:(s.hl||[]),screen:s.screen||run.lastScreen||null,tap:isTap,onTap:isTap?onTap:null});
+    pan(s).show({hl:isTap?[]:(s.hl||[]),screen:s.screen||run.lastScreen||null,tap:isTap,onTap:isTap?onTap:null});
   }
   if(s.k==='order')drawOrder();
   setMain();
@@ -227,7 +229,7 @@ function setMain(){
   if(run.st==='ready'){
     if(s.k==='learn')b.textContent='Continue';
     else if(s.k==='do'){b.textContent='I did it';sk.hidden=false}
-    else if(s.k==='tap'){b.textContent='Tap the panel';b.disabled=true}
+    else if(s.k==='tap'){b.textContent=s.ed?'Tap the picture':'Tap the panel';b.disabled=true}
     else if(s.k==='quiz'){b.textContent='Check';b.disabled=run.sel===null}
     else if(s.k==='order'){b.textContent='Check';b.disabled=run.placed.length!==s.items.length}
   } else {b.textContent='Continue';if(run.st==='wrong')b.className='primary bad'}
@@ -244,14 +246,14 @@ function onTap(toks,el){
   if(run.st!=='ready')return;
   var s=curStep().s,ok=toks.some(function(t){return s.ans.indexOf(t)>=0});
   if(ok){
-    run.st='right';SFX.play('right');Panel.mark(el,'good');feedback('right','Correct',s.why);
-    Panel.show({hl:[],tap:false,screen:run.lastScreen});Panel.mark(el,'good');
+    run.st='right';SFX.play('right');pan(s).mark(el,'good');feedback('right','Correct',s.why);
+    pan(s).show({hl:[],tap:false,screen:run.lastScreen});pan(s).mark(el,'good');
     setMain();
   } else {
-    run.taps++;SFX.play('wrong');Panel.mark(el,'bad');setTimeout(function(){el.classList.remove('bad')},700);
+    run.taps++;SFX.play('wrong');pan(s).mark(el,'bad');setTimeout(function(){el.classList.remove('bad')},700);
     if(run.taps===1)requeue();
     feedback('soft','Not that one','Try again.');
-    if(run.taps>=2){Panel.show({hl:s.ans,tap:true,onTap:onTap,screen:run.lastScreen});feedback('soft','Not that one','The pulsing control is the answer.')}
+    if(run.taps>=2){pan(s).show({hl:s.ans,tap:true,onTap:onTap,screen:run.lastScreen});feedback('soft','Not that one','The pulsing control is the answer.')}
   }
 }
 function drawOrder(){
@@ -344,7 +346,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='/'&&view==='path'&&tab==='cheat'){var f=document.getElementById('flt');if(f&&document.activeElement!==f){e.preventDefault();f.focus()}}
   if(e.key==='Enter'&&view==='lesson'&&!/BUTTON|INPUT/.test((document.activeElement||{}).tagName||'')){var m=document.getElementById('main');if(m&&!m.disabled)m.click()}
 });
-window.addEventListener('resize',function(){if(view==='lesson'&&document.getElementById('panel')){var s=curStep().s;if(s.k!=='tap')Panel.show({hl:s.hl||[],screen:s.screen||run.lastScreen||null})}});
+window.addEventListener('resize',function(){if(view==='lesson'&&document.getElementById('panel')){var s=curStep().s;if(s.k!=='tap')pan(s).show({hl:s.hl||[],screen:s.screen||run.lastScreen||null})}});
 /* ---------- refresh: pull down on the lesson list, or tap "Check for updates" ---------- */
 var refreshing=false,THRESH=90,ty=null,dyNow=0;
 function ptrEl(){var e=document.getElementById('ptr');if(!e){e=document.createElement('div');e.id='ptr';e.className='ptr';e.setAttribute('role','status');document.body.appendChild(e)}return e}

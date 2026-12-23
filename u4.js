@@ -34,6 +34,8 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'do', text:'Hold {{SEL}} and tap a few hat steps to accent them.', hl:['sel','keys-white'],
   expect:'Those hits stand out. The hats start to groove instead of tick.'},
  {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SEL + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
+ {k:'do', text:'Nudge a drum. Press {{PLAY}}, then tap the black key for your snare or clap to select it. Hold {{SEL}} and press {{OCT+}} once and listen. Then hold {{SEL}} and press {{OCT\u2212}} once to put it back.', hl:['play','sel','octp','octm','keys-black'],
+  expect:'{{OCT+}} moves every hit of that drum one step later, and {{OCT\u2212}} one step earlier. A hit pushed off one end comes back at the other. The other drums stay put.'},
  {k:'learn', title:'Clear a drum and start again', hl:['seq','octm','octp'],
   text:['On the DRUMS page, hold {{SEQ}} and press {{OCT+}} to clear **only the selected drum**. Hold {{SEQ}} and press **both** OCT buttons to clear the **pattern you are on**. Your other patterns stay.',
         'On the SEQ page, both OCT buttons clear every lane instead, so check which page you are on first.']},
@@ -49,7 +51,7 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'learn', title:'Finger drumming', hl:['seq','home','rec'],
   text:['In **LIVE PADS** (Hold SEQ + HOME again) each key plays a drum. Press {{REC}} while the pattern runs and your hits are recorded, snapped to 1/16.']}
 ],
-recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock','On DRUMS: SEQ + OCT+ clears the selected drum, SEQ + both OCT clears the pattern']},
+recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + OCT\u2212 / OCT+ = move the selected drum one step earlier / later','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock','On DRUMS: SEQ + OCT+ clears the selected drum, SEQ + both OCT clears the pattern']},
 
 {id:'l13', title:'A 303 bassline', icon:'∿', xp:100, steps:[
  {k:'learn', title:'A second synth for bass', hl:['seq','glo'],

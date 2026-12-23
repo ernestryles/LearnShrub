@@ -21,16 +21,19 @@ recap:['72 wavetables; WT POS, WARP, AMOUNT, LEVEL','VOICES + DETUNE = wide','SU
         'Press {{LFO}} for LFO 1 and again for LFO 2, 3 and 4. Page 1: RATE, SKEW, DEST, AMOUNT. Page 2: BPM (sync to tempo), MODE, PHASE, BIPOLAR. Page 5 is DRAW, your own shape: hold {{LFO}} + {{OCT+}} to add a point, {{LFO}} + {{OCT\u2212}} to delete one.']},
  {k:'do', text:'Send LFO 1 to cutoff and sync it to 1/4 on page 2.', hl:['lfo','select','k1','k3'], expect:'The sound wobbles four times a bar.'},
  {k:'do', text:'Switch MODE to ENVELOPE.', hl:['lfo','select'], expect:'It moves once per note instead. FREE runs continuously, RETRIG restarts on each note.'},
- {k:'do', text:'Press {{LFO}} until the screen says MATRIX, then turn {{SELECT}} left until the first dot is lit. Turn {{KNOB 1}} to an empty slot, one with no name after the arrow. Set SOURCE to CHAOS 1 with {{KNOB 2}}, DEST to A WT POS with {{KNOB 3}}, and AMOUNT to about +20% with {{KNOB 4}}.', hl:['lfo','select','k1','k2','k3','k4'], screen:{h:'MATRIX', sub:'page 1', labels:['SLOT','SOURCE','DEST','AMOUNT']}, expect:'Slow, organic drift.'},
+ {k:'do', text:'Press {{LFO}} until the screen says MATRIX, then turn {{SELECT}} left until the first dot is lit. Turn {{KNOB 1}} to an empty slot, one with no name after the arrow. Set SOURCE to CHAOS 1X with {{KNOB 2}}, DEST to A WT POS with {{KNOB 3}}, and AMOUNT to about +20% with {{KNOB 4}}.', hl:['lfo','select','k1','k2','k3','k4'], screen:{h:'MATRIX', sub:'page 1', labels:['SLOT','SOURCE','DEST','AMOUNT']}, expect:'Slow, organic drift.'},
  {k:'quiz', q:'An LFO MODE that restarts the wave at every new note is...', opts:['FREE','RETRIG','ENVELOPE','BIPOLAR'], a:1, why:'RETRIG restarts on each note; FREE runs continuously; ENVELOPE plays once per note.'}
 ],
 recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = never-repeating wander','MATRIX = 16 connections']},
 
 {id:'l21', title:'Effects and voicing', icon:'❖', xp:100, steps:[
- {k:'learn', title:'The FX rack', hl:['fx'], screen:{h:'FX RACK', sub:'page 1', labels:['SLOT','MODULE','MOVE','ON']},
+ {k:'learn', title:'The FX rack', hl:['fx'], screen:{h:'FX RACK', sub:'seven slots', labels:['SLOT','EFFECT','MOVE','MODE']},
   text:['Effects process the sound after the synth. There are **seven slots**, and the sound passes through them in order, so swapping two slots changes the result.',
-        'Modules: HYPER/DIM, DISTORTION, FLANGER, PHASER, CHORUS, DELAY, COMPRESSOR, REVERB, EQ, FX FILTER, PUMP (rhythmic ducking), AUX INPUT, BUS MERGE.']},
- {k:'do', text:'Press {{FX}}. Add CHORUS, then DELAY, then REVERB. Then swap DELAY and REVERB with MOVE ({{KNOB 3}}).', hl:['fx','k1','k2','k3'], expect:'Echoes of a reverb sound washier than reverb on echoes.'},
+        'On the FX RACK screen, {{KNOB 1}} picks a slot, {{KNOB 2}} picks the effect in it, {{KNOB 3}} moves it up or down, and {{KNOB 4}} switches it on. Many sounds have effects loaded but OFF. An effect you add yourself switches on right away.',
+        'The effects: HYPER/DIM, DISTORTION, FLANGER, PHASER, CHORUS, DELAY, COMPRESSOR, REVERB, EQ, FX FILTER, PUMP (rhythmic ducking), AUX INPUT, BUS MERGE.']},
+ {k:'do', text:'Turn {{PRESETS}} to any sound called INIT (they start at 101). Press {{FX}} until the screen says FX RACK. Turn {{KNOB 1}} to DELAY in slot 3, then turn {{KNOB 4}} right until it no longer says OFF. Do the same for REVERB in slot 5. Play a few short notes.', hl:['presets','fx','k1','k4'], screen:{h:'FX RACK', sub:'seven slots', labels:['SLOT','EFFECT','MOVE','MODE']}, expect:'Each note repeats, and the repeats fade into a room.'},
+ {k:'do', text:'Keep REVERB selected and turn {{KNOB 3}} until it sits above DELAY in the list. Play the same short notes.', hl:['k3','keys'], screen:{h:'FX RACK', sub:'seven slots', labels:['SLOT','EFFECT','MOVE','MODE']}, expect:'Now the delay repeats the reverb too, so everything sounds washier.'},
+ {k:'do', text:'Turn {{KNOB 1}} to an EMPTY slot, then turn {{KNOB 2}} until it says PHASER. Hold a note.', hl:['k1','k2','keys'], screen:{h:'FX RACK', sub:'seven slots', labels:['SLOT','EFFECT','MOVE','MODE']}, expect:'The phaser is ON as soon as you pick it, and the sound slowly swirls.'},
  {k:'quiz', q:'DISTORTION is in slot 1, followed by DELAY. What gets distorted?', opts:['Only the dry sound; the echoes stay clean','Everything, echoes included','Only the delay','Nothing'], a:0, why:'Effects pass in order. Distortion first distorts only the dry sound.'},
  {k:'learn', title:'Voicing', hl:['glo'], screen:{h:'VOICING', sub:'one of the GLO parts', labels:['MONO','LEGATO','GLIDE','ALWAYS']},
   text:['{{GLO}} has three parts: MAIN OUT, VOICING and GLOBAL. It opens on the one you used last, so press it until the screen says **VOICING**. **MONO** plays one note at a time, so a mono preset plays only one note of a chord. The page also shows how many notes fit, such as POLY, 7 NOTES: a thick unison patch uses up the 16 shared voices, and one note always plays. **LEGATO** doesn\u2019t restart the envelope when notes overlap. **GLIDE** slides pitch from one note to the next. Page 2 gives every new note a small random offset to CUTOFF, TUNING, PAN or VOLUME, so repeated notes sound less mechanical.']},
@@ -41,13 +44,13 @@ recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = ne
    'To keep the change, press {{SAVE}}, check the slot, and press {{SAVE}} again.']}},
  {k:'quiz', q:'You want chords to sound looser and more analogue. What do you add?', opts:['A little random TUNE offset','More RES','Faster RATE','A longer GATE'], a:0, why:'Per-note random TUNE makes repeated notes slightly different.'}
 ],
-recap:['Seven FX slots, order matters','VOICING: MONO, LEGATO, GLIDE, ALWAYS']},
+recap:['FX RACK: K1 slot, K2 effect, K3 move, K4 on/off. Order matters','VOICING: MONO, LEGATO, GLIDE, ALWAYS']},
 
 {id:'l23', title:'A melody from one knob', icon:'♪', xp:100, steps:[
  {k:'learn', title:'OSC SCALE LOCK', hl:['glo','k1'], screen:{h:'VOICING', sub:'page 6 \u00b7 OSC SCALE LOCK', labels:['OSC A','OSC B','SUB','BASS']},
   text:['Normally, sliding a sound\u2019s pitch with a knob passes through every wrong note on the way. **OSC SCALE LOCK** (new in V2.71) makes the pitch jump from one note of a scale to the next instead. Hold one key, turn one knob, and you get a melody that stays in key.',
         'OSC A, OSC B, the SUB and the BASS each have their own switch, so you can lock one and leave the rest alone. You\u2019ll set it up from an empty sound in the next few steps.']},
- {k:'do', text:'Turn {{PRESETS}} to 101, which is called INIT. If you\u2019ve saved over it, any other INIT will do. Play a key.', hl:['presets','keys-white'], screen:{h:'INIT', sub:'101', labels:['CUTOFF','RES','A POS','B POS']}, expect:'A plain buzzy sound. Only oscillator A is on, so you\u2019ll hear each change clearly.'},
+ {k:'do', text:'Turn {{PRESETS}} to any sound called INIT (they start at 101). Play a key.', hl:['presets','keys-white'], screen:{h:'INIT', sub:'101 or higher', labels:['CUTOFF','RES','A POS','B POS']}, expect:'A plain buzzy sound. Only oscillator A is on, so you\u2019ll hear each change clearly.'},
  {k:'do', text:'Press {{GLO}} until the screen says VOICING. Turn {{SELECT}} right to page 6, the sixth dot at the top. Turn {{KNOB 1}} so OSC A says ON.', hl:['glo','select','k1'], screen:{h:'VOICING', sub:'page 6 \u00b7 OSC SCALE LOCK', labels:['OSC A','OSC B','SUB','BASS']}, expect:'The screen says OSC SCALE LOCK, with ON under OSC A.'},
  {k:'do', text:'Turn {{SELECT}} right one more page. Turn {{KNOB 1}} so KEY says C. Leave SCALE on Major.', hl:['select','k1'], screen:{h:'VOICING', sub:'page 7 \u00b7 OSC SCALE LOCK', labels:['KEY','SCALE','KEY TRK','']}, expect:'Oscillator A can now only play notes from C major.',
   tip:'KEY starts on SCL, which means \u201cuse whatever is set on the {{SEL}} page\u201d. Picking a key here sets it for this sound only.'},

@@ -21,7 +21,7 @@ var FIXES=[
   'Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B',
   'Or press {{GLO}} until the screen says GLOBAL, turn {{SELECT}} to the SYSTEM page, turn {{ALGORITHM}} to mark QUALITY, and turn {{KNOB 1}} to DRAFT. You get more notes for slightly rougher sound']},
  {t:'My changes to a sound disappeared',l:[
-  'After a change, turning {{PRESETS}} shows EDITED / TURN AGAIN. Turning again throws the change away',
+  'After a change, turning {{PRESETS}} shows a red EDITED / TURN AGAIN bar. Turning again throws the change away',
   'To keep a change, press {{SAVE}}, check the slot, and press {{SAVE}} again before you move on']},
  {t:'It said SAVED, NO LANES',l:[
   'The sound was saved, but your recorded sequences were too big to fit with it. Shorten or delete a sequence and save again',
@@ -125,7 +125,7 @@ function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'\u2605':'\u2606';return s
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.70</p></div></div>'+
+  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.71</p></div></div>'+
    '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){

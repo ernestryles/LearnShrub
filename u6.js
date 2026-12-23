@@ -21,7 +21,7 @@ recap:['72 wavetables; WT POS, WARP, AMOUNT, LEVEL','VOICES + DETUNE = wide','SU
         'Press {{LFO}} for LFO 1 and again for LFO 2, 3 and 4. Page 1: RATE, SKEW, DEST, AMOUNT. Page 2: BPM (sync to tempo), MODE, PHASE, BIPOLAR. Page 5 is DRAW, your own shape: hold {{LFO}} + {{OCT+}} to add a point, {{LFO}} + {{OCT\u2212}} to delete one.']},
  {k:'do', text:'Send LFO 1 to cutoff and sync it to 1/4 on page 2.', hl:['lfo','select','k1','k3'], expect:'The sound wobbles four times a bar.'},
  {k:'do', text:'Switch MODE to ENVELOPE.', hl:['lfo','select'], expect:'It moves once per note instead. FREE runs continuously, RETRIG restarts on each note.'},
- {k:'do', text:'In the matrix route CHAOS 1 to WT POS at a small amount.', hl:['lfo'], expect:'Slow, organic drift.'},
+ {k:'do', text:'Press {{LFO}} until the screen says MATRIX, then turn {{SELECT}} left until the first dot is lit. Turn {{KNOB 1}} to an empty slot, one with no name after the arrow. Set SOURCE to CHAOS 1 with {{KNOB 2}}, DEST to A WT POS with {{KNOB 3}}, and AMOUNT to about +20% with {{KNOB 4}}.', hl:['lfo','select','k1','k2','k3','k4'], screen:{h:'MATRIX', sub:'page 1', labels:['SLOT','SOURCE','DEST','AMOUNT']}, expect:'Slow, organic drift.'},
  {k:'quiz', q:'An LFO MODE that restarts the wave at every new note is...', opts:['FREE','RETRIG','ENVELOPE','BIPOLAR'], a:1, why:'RETRIG restarts on each note; FREE runs continuously; ENVELOPE plays once per note.'}
 ],
 recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = never-repeating wander','MATRIX = 16 connections']},
@@ -43,10 +43,30 @@ recap:['LFO: RATE, SKEW, DEST, AMOUNT; modes FREE, RETRIG, ENVELOPE','CHAOS = ne
 ],
 recap:['Seven FX slots, order matters','VOICING: MONO, LEGATO, GLIDE, ALWAYS']},
 
+{id:'l23', title:'A melody from one knob', icon:'♪', xp:100, steps:[
+ {k:'learn', title:'OSC SCALE LOCK', hl:['glo','k1'], screen:{h:'VOICING', sub:'page 6 \u00b7 OSC SCALE LOCK', labels:['OSC A','OSC B','SUB','BASS']},
+  text:['Normally, sliding a sound\u2019s pitch with a knob passes through every wrong note on the way. **OSC SCALE LOCK** (new in V2.71) makes the pitch jump from one note of a scale to the next instead. Hold one key, turn one knob, and you get a melody that stays in key.',
+        'OSC A, OSC B, the SUB and the BASS each have their own switch, so you can lock one and leave the rest alone. You\u2019ll set it up from an empty sound in the next few steps.']},
+ {k:'do', text:'Turn {{PRESETS}} to 101, which is called INIT. If you\u2019ve saved over it, any other INIT will do. Play a key.', hl:['presets','keys-white'], screen:{h:'INIT', sub:'101', labels:['CUTOFF','RES','A POS','B POS']}, expect:'A plain buzzy sound. Only oscillator A is on, so you\u2019ll hear each change clearly.'},
+ {k:'do', text:'Press {{GLO}} until the screen says VOICING. Turn {{SELECT}} right to page 6, the sixth dot at the top. Turn {{KNOB 1}} so OSC A says ON.', hl:['glo','select','k1'], screen:{h:'VOICING', sub:'page 6 \u00b7 OSC SCALE LOCK', labels:['OSC A','OSC B','SUB','BASS']}, expect:'The screen says OSC SCALE LOCK, with ON under OSC A.'},
+ {k:'do', text:'Turn {{SELECT}} right one more page. Turn {{KNOB 1}} so KEY says C. Leave SCALE on Major.', hl:['select','k1'], screen:{h:'VOICING', sub:'page 7 \u00b7 OSC SCALE LOCK', labels:['KEY','SCALE','KEY TRK','']}, expect:'Oscillator A can now only play notes from C major.',
+  tip:'KEY starts on SCL, which means \u201cuse whatever is set on the {{SEL}} page\u201d. Picking a key here sets it for this sound only.'},
+ {k:'do', text:'Now connect a knob to the pitch. Press {{ENV}} until the screen says MATRIX, then turn {{SELECT}} left until the first dot is lit. Turn {{KNOB 1}} so SLOT says 1, {{KNOB 2}} until SOURCE says MACRO 1, {{KNOB 3}} until DEST says A SEMI, and {{KNOB 4}} until AMOUNT is about +50%.', hl:['env','select','k1','k2','k3','k4'], screen:{h:'MATRIX', sub:'page 1', labels:['SLOT','SOURCE','DEST','AMOUNT']}, expect:'Slot 1 reads MACRO 1 > A SEMI. A SEMI is oscillator A\u2019s pitch.'},
+ {k:'do', text:'Press {{HOME}} until MACROS is lit at the top. Hold any white key and turn {{KNOB 1}} slowly.', hl:['home','k1','keys-white'], screen:{h:'INIT', sub:'MACROS', labels:['MACRO 1','MACRO 2','MACRO 3','MACRO 4']}, expect:'The pitch climbs in clear steps, and every step belongs to C major.',
+  tip:{q:'The pitch doesn\u2019t move, or it slides', intro:'Check the three settings in order:', l:[
+   'If the first label is in brackets, like (MACRO 1), the knob isn\u2019t connected. Press {{ENV}} until the screen says MATRIX and check that slot 1 reads MACRO 1 > A SEMI.',
+   'On that same page, check AMOUNT. At 0% nothing moves, so turn {{KNOB 4}} up.',
+   'If the pitch slides through every note, press {{GLO}} until the screen says VOICING, turn {{SELECT}} to page 6, and check that OSC A says ON.']}},
+ {k:'do', text:'Press {{GLO}} until the screen says VOICING and turn {{SELECT}} to page 7. Turn {{KNOB 3}} so KEY TRK says OFF. Press {{HOME}}, then play different keys while you turn {{KNOB 1}}.', hl:['glo','select','k3','home'], screen:{h:'VOICING', sub:'page 7 \u00b7 OSC SCALE LOCK', labels:['KEY','SCALE','KEY TRK','']}, expect:'The keys no longer change the pitch, only the knob does. Tap the rhythm on any key and steer the tune with the knob.'},
+ {k:'quiz', q:'OSC A is locked to C major and KEY TRK is OFF. What decides which note you hear?', opts:['The key you press','The macro knob','The octave buttons','Nothing, it plays one note forever'], a:1, why:'With KEY TRK off, the keys only start the note. The macro picks the pitch, and the lock keeps it in the scale.'}
+],
+recap:['VOICING page 6: which parts are locked; page 7: KEY, SCALE, KEY TRK','MATRIX: MACRO 1 > A SEMI puts pitch on a knob','It saves with the preset']},
+
 {id:'l22', title:'Advanced: MIDI, busses, shrub tree', icon:'⇄', xp:90, steps:[
  {k:'learn', title:'Syncing with other gear', hl:['glo'],
   text:['SHRUB follows an external **MIDI clock and transport**, from a Digitakt for example. Its TEMPO follows that clock; press {{PLAY}} to take the lead back. CC 14 and CC 15 pick the sequence and the drum pattern. Bluetooth MIDI is under GLO \u2192 GLOBAL \u2192 PORTS.',
-        'If presets change by themselves, turn PROGRAM off under GLOBAL \u2192 MIDI IN.']},
+        'If presets change by themselves, turn PROGRAM off under GLOBAL \u2192 MIDI IN.',
+        'To pass gear plugged into the MIDI IN jack through to a computer, turn on **JACK > USB**, the last row under GLOBAL \u2192 MIDI OUT. Notes and knobs go through; the clock doesn\u2019t.']},
  {k:'learn', title:'Bussing', hl:[],
   text:['Bussing decides which parts go through which effects. Each stem (SYN, SUB, DRUM, BASS) blends between the FX A chain, dry and an AUX chain. Each drum can be routed on its own (TRK OUT). BUS MERGE adds a shared master glue bus. Example: reverb on the drums but not the bass. The official guide has three routing recipes.']},
  {k:'do', text:'Hold {{GLO}} for about a second.', hl:['glo'], expect:'The shrub tree. {{SELECT}} left gives a random sound, right gives a hybrid made from six presets.'},

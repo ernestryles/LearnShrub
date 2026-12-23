@@ -78,7 +78,7 @@ recap:['HOME knobs: CUTOFF, RES, A POS, B POS','Press HOME again for MACRO 1\u20
   text:['Saving stores the sound **and** everything recorded with it: its sequences and drum patterns. In SHRUB a whole track lives inside one preset.',
         'That also means loading a different preset swaps out the sequences and drums, not just the sound.']},
  {k:'learn', title:'The safety net', screen:{h:'EDITED', sub:'TURN AGAIN', labels:['','','','']},
-  text:['If you change a sound and then turn {{PRESETS}}, the screen shows **EDITED / TURN AGAIN**. Turn again and your changes are thrown away. Stop and save first to keep them.',
+  text:['If you change a sound and then turn {{PRESETS}}, a red bar appears: **EDITED / TURN AGAIN**. Turn again and your changes are thrown away. Stop and save first to keep them.',
         'Your current sound survives switching the power off, but it is only safe from being overwritten once saved to a slot.']},
  {k:'do', text:'Load a favorite and change {{KNOB 1}} (CUTOFF) so it sounds different. Then press {{SAVE}}.', hl:['save','k1'],
   screen:{h:'SAVE', sub:'slot · name · category', labels:['SLOT','CURSOR','LETTER','CATEGORY']},

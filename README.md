@@ -1,6 +1,6 @@
 # Learn Shrub
 
-Duolingo-style lessons for the M-VAVE FM-1 running SHRUB firmware V2.63. A static web app: no build step.
+Duolingo-style lessons for the M-VAVE FM-1 running SHRUB firmware V2.70. A static web app: no build step.
 
 Open it in Safari on an iPhone, tap Share, then Add to Home Screen. It then runs full-screen and works offline. Progress is stored on the device.
 

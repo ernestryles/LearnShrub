@@ -15,7 +15,7 @@ var FIXES=[
   'A scale is on and is muting the other keys. Press {{SEL}}, turn {{SELECT}} to page 2, then turn {{KNOB 1}} until OUT OF KEY says CORRECT or THRU']},
  {t:'Chords only play one note',l:[
   'Press {{SEL}} and find CHORD on the screen. If it says OFF or ROOT, turn {{KNOB 3}} to TRIAD. Sounds can bring their own chord setting, so this can change when you change preset',
-  'Press {{GLO}} once so the screen says VOICING. If MONO is on, turn {{KNOB 1}} to switch it off',
+  'Press {{GLO}} until the screen says VOICING. Under MONO it should say POLY. If it doesn\u2019t, turn {{KNOB 1}} until it does',
   'If VOICING says POLY, 1 NOTE, the sound uses too many voices. Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B']},
  {t:'Big chords drop notes',l:[
   'Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B',
@@ -125,7 +125,7 @@ function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'\u2605':'\u2606';return s
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.63</p></div></div>'+
+  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.70</p></div></div>'+
    '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){

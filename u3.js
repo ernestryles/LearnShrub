@@ -58,7 +58,7 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
         'Hold {{SEQ}} + {{FX}} to **mute** a lane. Nothing is deleted.']},
  {k:'quiz', q:'Which combination mutes the selected lane without deleting it?', opts:['SEQ + OCT\u2212','SEQ + FX','SEQ + ARP','SEQ + GLO'], a:1, why:'SEQ + FX mutes or unmutes. Muting is how you build up and break down a track.'},
  {k:'learn', title:'Slides between notes', hl:['glo'],
-  text:['For bassline slides go to {{GLO}} and open VOICING. Turn **MONO** on, **LEGATO** on, raise **GLIDE** and switch **ALWAYS** on. Overlapping notes now slide into each other. Set GLIDE to zero to switch it off.']}
+  text:['For bassline slides press {{GLO}} until the screen says VOICING. Turn **MONO** on, **LEGATO** on, raise **GLIDE** and switch **ALWAYS** on. Overlapping notes now slide into each other. Set GLIDE to zero to switch it off.']}
 ],
 recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SEL transpose (ALGORITHM commits)']}
 ]});

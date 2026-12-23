@@ -27,13 +27,17 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'do', text:'Select the kick and turn its four knobs one at a time while the beat plays.', hl:['k1','k2','k3','k4','play'],
   expect:'PITCH tunes it, DECAY changes the tail, BEND adds a pitch drop.'},
  {k:'learn', title:'Accents, mutes, kits', hl:['sel','presets','keys-white'],
-  text:['Hold {{SEL}} and tap a white key to **accent** that step so it hits harder. Hold {{SEL}} and tap a black key to **mute** that drum. You can also mute the selected drum with {{SEQ}} + {{FX}}.',
+  text:['Hold {{SEL}} and tap a white key to **accent** that step so it hits harder. Hold {{SEL}} and tap a black key to **mute** that drum. You can also mute the selected drum with {{SEQ}} + {{FX}}. To unmute every drum at once, hold {{SEL}} and press {{OCT\u2212}} and {{OCT+}} together.',
         'Hold {{SEL}} and turn {{PRESETS}} to load one of six kits: **CLASSIC, 808, 909, ELECTRO, LO-FI, TECHNO**. Hold {{SEL}} and turn {{ALGORITHM}} for a random beat.']},
  {k:'do', text:'Hold {{SEL}} and turn {{PRESETS}} through the kits while the beat plays.', hl:['sel','presets'],
   expect:'The rhythm stays; only the sounds change.'},
  {k:'do', text:'Hold {{SEL}} and tap a few hat steps to accent them.', hl:['sel','keys-white'],
   expect:'Those hits stand out. The hats start to groove instead of tick.'},
  {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SEL + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
+ {k:'learn', title:'Clear a drum and start again', hl:['seq','octm','octp'],
+  text:['On the DRUMS page, hold {{SEQ}} and press {{OCT+}} to clear **only the selected drum**. Hold {{SEQ}} and press **both** OCT buttons to clear the **pattern you are on**. Your other patterns stay.',
+        'On the SEQ page, both OCT buttons clear every lane instead, so check which page you are on first.']},
+ {k:'quiz', q:'You are on the DRUMS page and only the hats are wrong. How do you clear just the hats?', opts:['Select the hats, then hold SEQ + OCT+','Hold SEQ + OCT\u2212 + OCT+','Hold SEL + the hats\u2019 black key','Turn ALGORITHM to 1 step'], a:0, why:'SEQ + OCT+ clears the selected drum. Both OCT buttons clear the whole pattern, and SEL + a black key only mutes.'},
  {k:'learn', title:'P-locks and chance', hl:['keys-white','select','octm'],
   text:['Normally a drum sounds the same on every step. A **p-lock** changes a drum\u2019s sound on one step only. Hold a white step key and turn **K1\u2013K4**. Hold a step and turn {{SELECT}} to set that step\u2019s **chance** (for example 50%). Hold a step and press {{OCT\u2212}} to clear its locks.',
         'Both make a short loop feel less repetitive.']},
@@ -45,7 +49,7 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'learn', title:'Finger drumming', hl:['seq','home','rec'],
   text:['In **LIVE PADS** (Hold SEQ + HOME again) each key plays a drum. Press {{REC}} while the pattern runs and your hits are recorded, snapped to 1/16.']}
 ],
-recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock']},
+recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock','On DRUMS: SEQ + OCT+ clears the selected drum, SEQ + both OCT clears the pattern']},
 
 {id:'l13', title:'A 303 bassline', icon:'∿', xp:100, steps:[
  {k:'learn', title:'A second synth for bass', hl:['seq','glo'],
@@ -64,7 +68,7 @@ recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent
   expect:'More RES and ENV make each note wow and squelch. Shorter DCY makes notes snappier. Sweeping these live is the classic acid performance.'},
  {k:'quiz', q:'Which knob sets how quickly the bass filter closes after each note?', opts:['BASS CUT','RES','ENV','DCY'], a:3, why:'DCY is decay. ENV is how far the filter opens on each note.'},
  {k:'learn', title:'Accents and slides', hl:[],
-  text:['Notes that overlap slide into each other over the **GLD** time (**BASS GLD**, on the fourth SUB/NOISE page next to BASS LVL and BASS OUT).',
+  text:['Notes that overlap slide into each other over the **GLD** time (**BASS GLD**, on the fourth SUB/NOISE page, next to BASS LVL).',
         'A note with **velocity above 100** counts as an accent: it hits harder and opens the filter further. The keys always send 100, so played notes are never accented. Raise a note\u2019s VELO in the lane\u2019s edit view, or let the random generator place accents for you.']}
 ],
 recap:['Hold SEQ + GLO = BASS lane (orange)','Hold SEL + ALGORITHM = random bassline; K1 density, K2 style','Hold SEQ + EDIT = BASS CUT, RES, ENV, DCY']}

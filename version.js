@@ -2,7 +2,7 @@
    New feature or lesson changes: raise MINOR (0.5 -> 0.6). Tiny fix: add or raise PATCH (0.5 -> 0.5.1 -> 0.5.2).
    It is shown in the app and names the offline cache, so installed copies update.
    APP_FILES is the list of files to keep offline and to re-fetch on "Check for updates". Add any new file here. */
-self.APP_VERSION='v0.9';
+self.APP_VERSION='v0.10';
 self.APP_FILES=[
  "./",
  "index.html",

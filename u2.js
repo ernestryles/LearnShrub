@@ -31,7 +31,7 @@ recap:['SEL page 1: KEY, SCALE, CHORD','SEL page 2: OUT OF KEY (CORRECT, MUTE, T
   expect:'That is Am, F, C, G, a progression you will use in your first track. Each key plays a full chord.',
   tip:{q:'I only hear one note, not a chord', intro:'Check these in order.', l:[
    'Press {{SEL}} and find CHORD, the third label along the bottom of the screen. It should say TRIAD. If it says OFF or ROOT, turn {{KNOB 3}} to TRIAD.',
-   'Press {{GLO}} once so the screen says VOICING, and find MONO, the first label along the bottom. If it is on, this sound only plays one note at a time. Turn {{KNOB 1}} to switch MONO off.',
+   'Press {{GLO}} until the screen says VOICING, and find MONO, the first label along the bottom. It should say POLY underneath. If it doesn\u2019t, this sound only plays one note at a time. Turn {{KNOB 1}} until it says POLY.',
    'Still one note? This sound is too heavy to play several at once. Turn {{PRESETS}} to another one. A new sound can bring its own scale and chord settings, so press {{SEL}} and set KEY, SCALE and CHORD again.']}},
  {k:'learn', title:'Black keys pick the type', hl:['keys-black'],
   text:['Counting from the lowest F#, the black keys choose: **ROOT, 3RD, TRIAD, 7TH, 9TH, SUS2, SUS4, 6TH, POWER, OPEN, OCTAVE**.',

@@ -35,6 +35,7 @@ window.KEYS=[
  {k:'Turn {{SELECT}}',d:'Pick a lane'},
  {k:'Turn {{ALGORITHM}}',d:'Halve or double the lane\u2019s length. Hold {{SEQ}} as well to go by 1/16 steps'},
  {k:'Hold {{SEQ}} + press {{REC}} while stopped',d:'Step entry'},
+ {k:'Hold {{SEQ}} + press {{REC}} while playing',d:'Record exactly one loop. If you\u2019re already recording, stop at the end of this one'},
  {k:'Hold {{SEQ}} + press {{ENV}}',d:'Switch the lane between NOTES and POLY'},
  {k:'Hold {{SEQ}} + press {{GLO}}',d:'Switch the lane between NOTES and BASS'},
  {k:'Hold {{SEQ}} + press {{FX}}',d:'Mute or unmute the lane'},

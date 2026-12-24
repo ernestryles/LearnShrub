@@ -127,7 +127,7 @@ function keyRow(r){return'<div class="krow"><b>'+fmt(r.k)+'</b><span>'+fmt(r.d)+
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.72</p></div></div>'+
+  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.73</p></div></div>'+
    '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){

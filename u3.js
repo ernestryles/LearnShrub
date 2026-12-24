@@ -12,7 +12,8 @@ lessons:[
   expect:'When the bar loops, you hear your riff played back by itself.'},
  {k:'quiz', q:'The sequencer is stopped and you press REC. What happens first?', opts:['It records immediately','A four-click count-in (IN 4 to IN 1), then recording','Nothing until you press PLAY','It clears the lane'], a:1, why:'From a stop you get a four-click count-in. While playing, recording starts at the next bar.'},
  {k:'do', text:'Press {{HOME}} so the knobs are CUTOFF, RES, A POS and B POS. Press {{REC}} while the riff loops and slowly turn {{KNOB 1}} (CUTOFF) from low to high. Press {{REC}} again to stop.', hl:['home','k1','rec'],
-  expect:'The sweep repeats by itself every loop. That is the motion part of a motion sequencer.'},
+  expect:'The sweep repeats by itself every loop. That is the motion part of a motion sequencer.',
+  sc:[{k:'While the loop plays, hold {{SEQ}} + press {{REC}}',d:'Records exactly one loop, starting at bar 1, then stops recording by itself. A sweep that runs past the end can\u2019t record over the start. Needs SHRUB V2.73.'},{k:'Already recording? Hold {{SEQ}} + press {{REC}}',d:'Recording stops at the end of this loop'}]},
  {k:'order', q:'Put the steps for recording a loop in order.', items:['Load an INIT slot','Press SEQ','Press PLAY','Press REC','Play your riff'], why:'REC while playing starts at the next bar, so the loop is already running when you begin.'},
  {k:'do', text:'Press {{GLO}} until the screen says GLOBAL. TEMPO is marked at the top. Tap the **highest white key** in time, at least three times.', hl:['glo','w16'], screen:{h:'GLOBAL', sub:'PLAY \u00b7 TEMPO', labels:['','','','']},
   expect:'TEMPO changes to match the speed you tapped. Keep tapping to fine-tune it.',
@@ -21,7 +22,7 @@ lessons:[
   text:['{{SELECT}} on the SEQ page picks the lane you are looking at and recording into. {{ALGORITHM}} halves or doubles its length (1 to 128 bars).'],
   sc:[{k:'Hold {{SEQ}} + turn {{ALGORITHM}}',d:'Changes the lane length by one 1/16 step at a time.'},{k:'With an arp latched, press {{REC}}',d:'Records one clean pass of the arp into an empty lane, then stops the arp so the lane plays it for you.'}]}
 ],
-recap:['SEQ, PLAY, REC; count-in from stop, next bar while playing','Knob moves are recorded too','SELECT = lane, ALGORITHM = lane length']},
+recap:['SEQ, PLAY, REC; count-in from stop, next bar while playing','Knob moves are recorded too','Hold SEQ + REC while playing = record exactly one loop','SELECT = lane, ALGORITHM = lane length']},
 
 {id:'l9', title:'Fix and clear', icon:'✎', xp:80, steps:[
  {k:'learn', title:'Edit one note, not the whole take', hl:['seq'], screen:{h:'SEQ 1', sub:'LANE 1 · edit view', labels:['POINT','VALUE','TIME','LENGTH']},
@@ -53,7 +54,8 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
   text:['Step entry places notes on the grid with the sequencer **stopped**, so there is no pressure to play in time. It is the easiest way to write precise basslines and rhythms.',
         'A step is one slot on the grid. At 1/16, sixteen steps make one bar.']},
  {k:'do', text:'Set the lane to 1 bar. Stop the sequencer. Hold {{SEQ}} and press {{REC}}.', hl:['seq','rec'],
-  expect:'REC blinks and the screen shows STEP.'},
+  expect:'REC blinks and the screen shows STEP.',
+  tip:'No STEP on the screen? The sequencer may still be playing, and then the same buttons record one loop instead. Press {{PLAY}} to stop it and try again.'},
  {k:'do', text:'Press a key to place a note. Turn {{KNOB 1}} (CURSOR) to skip a step or two, then place another.', hl:['keys','k1'],
   expect:'The cursor moves to the next step when you let go. Moving forward leaves a rest, which is silence. Rests are where the groove comes from.'},
  {k:'quiz', q:'How do you leave a gap (a rest) in step entry?', opts:['Press REC','Move the cursor forward with K1 CURSOR','Press OCT\u2212','Turn K2'], a:1, why:'CURSOR moves without placing a note. Moving back lets you redo a step.'},

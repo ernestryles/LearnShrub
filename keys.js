@@ -122,6 +122,7 @@ window.KEYS=[
 {t:'Web editor',l:[
  {k:'{{space bar}}',d:'Play and stop'},
  {k:'{{Ctrl}} + {{Z}} ({{\u2318}} + {{Z}} on a Mac)',d:'Undo. Add {{Shift}} to redo'},
+ {k:'Click {{REC}} while stopped',d:'Counts in one bar, then records. During the count, {{PLAY}} starts right away and {{REC}} cancels'},
  {k:'Double-click a knob',d:'Type a value'},
  {k:'{{Alt}} + double-click a knob',d:'Reset it'},
  {k:'{{Alt}} + drag a knob with a ring',d:'Change how far it\u2019s moved'},

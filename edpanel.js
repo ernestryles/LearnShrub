@@ -84,6 +84,8 @@ function fx(o){
   return s;
 }
 var DR=['RIDE','OP HAT','FM PERC','COWBELL','HI TOM','CL HAT','LO TOM','SNARE 2','CLAP','SNARE 1','KICK 2','KICK 1'];
+/* faint row colors, as in the editor since V2.74: yellow hats and ride, green percussion, purple toms, red snares and clap, blue kicks */
+var DC=['ty','ty','tg','tg','tp','ty','tp','tr','tr','tr','tb','tb'];
 function drums(o){
   var s='',pat=o.pat||{},acc=o.acc||[];
   s+=btn(14,86,82,32,'\u25B6\uFE0E PLAY','dplay play','grn');
@@ -95,14 +97,14 @@ function drums(o){
     s+=el('drumrow row-'+k,box(14,y,112,rh-3,'e2',3)+txt(22,y+18,n,'dl2'));
     for(var c=0;c<16;c++){
       var on=(pat[k]||[]).indexOf(c+1)>=0;
-      s+=el('grid '+k+' '+k+(c+1),box(x0+c*cw,y,cw-3,rh-3,on?(acc.indexOf(k+(c+1))>=0?'eacc':'ehit'):((c>>2)%2?'ec2':'ec1'),2));
+      s+=el('grid '+k+' '+k+(c+1),box(x0+c*cw,y,cw-3,rh-3,on?(acc.indexOf(k+(c+1))>=0?'eacc':'ehit'):((c>>2)%2?'ec2 ':'ec1 ')+DC[r],2));
     }
   });
   return s;
 }
 function seq(o){
   var s='',lanes=o.lanes||['EMPTY'];
-  s+=btn(14,86,86,30,'\u25B6\uFE0E PLAY','splay play','grn')+btn(106,86,80,30,'\u25CF REC','srec rec','red')+el('bpm',box(192,86,96,30,'e0',4)+txt(202,106,'BPM 120','sm'));
+  s+=btn(14,86,86,30,'\u25B6\uFE0E PLAY','splay play','grn')+btn(106,86,80,30,'\u25CF REC','srec rec','red')+el('bpm',box(192,86,96,30,'e0',4)+txt(202,106,'BPM 120','sm'))+(o.count?el('count',txt(300,106,o.count,'mid0')):'');
   s+=btn(760,86,110,30,'EXPORT SEQ','export','')+btn(876,86,110,30,'IMPORT SEQ','import','');
   s+=el('clips',box(14,122,972,42,'e3')+txt(24,148,'CLIPS','sm')+rect(84,128,110,30,'ebl',4)+txt(94,148,'\u25B6\uFE0E SEQ 1','sm'));
   s+=el('song',box(14,168,972,26,'e3')+txt(24,186,'SONG','sm')+txt(84,186,'No parts yet','sm dimt'));

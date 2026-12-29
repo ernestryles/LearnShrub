@@ -84,7 +84,7 @@ function fx(o){
   return s;
 }
 var DR=['RIDE','OP HAT','FM PERC','COWBELL','HI TOM','CL HAT','LO TOM','SNARE 2','CLAP','SNARE 1','KICK 2','KICK 1'];
-/* faint row colors, as in the editor since V2.74: yellow hats and ride, green percussion, purple toms, red snares and clap, blue kicks */
+/* row colors, faint when empty (V2.74) and bright when lit (V2.76): yellow hats and ride, green percussion, purple toms, red snares and clap, blue kicks */
 var DC=['ty','ty','tg','tg','tp','ty','tp','tr','tr','tr','tb','tb'];
 function drums(o){
   var s='',pat=o.pat||{},acc=o.acc||[];
@@ -97,7 +97,7 @@ function drums(o){
     s+=el('drumrow row-'+k,box(14,y,112,rh-3,'e2',3)+txt(22,y+18,n,'dl2'));
     for(var c=0;c<16;c++){
       var on=(pat[k]||[]).indexOf(c+1)>=0;
-      s+=el('grid '+k+' '+k+(c+1),box(x0+c*cw,y,cw-3,rh-3,on?(acc.indexOf(k+(c+1))>=0?'eacc':'ehit'):((c>>2)%2?'ec2 ':'ec1 ')+DC[r],2));
+      s+=el('grid '+k+' '+k+(c+1),box(x0+c*cw,y,cw-3,rh-3,on?(acc.indexOf(k+(c+1))>=0?'eacc ':'ehit ')+DC[r]:((c>>2)%2?'ec2 ':'ec1 ')+DC[r],2));
     }
   });
   return s;

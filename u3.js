@@ -9,7 +9,11 @@ lessons:[
   expect:'The big grid is lane 1. Lanes 2\u20138 are the thin rows underneath.'},
  {k:'tap', q:'Tap the button that starts recording.', ans:['rec'], why:'REC. PLAY starts and stops the loop.'},
  {k:'do', text:'Press {{PLAY}}, then {{REC}}. Recording starts at the next bar. Play a simple four-note riff.', hl:['play','rec','keys'],
-  expect:'When the bar loops, you hear your riff played back by itself.'},
+  expect:'When the bar loops, you hear your riff played back by itself.',
+  tip:{q:'My notes moved a little. Why?', intro:'SHRUB tidies your timing by moving each note to the nearest 1/16 step, so you don\u2019t have to play perfectly. To keep notes exactly where you played them:', l:[
+   'Press {{GLO}} until the screen says GLOBAL.',
+   'Turn {{SELECT}} until you\u2019re on the KEYS page.',
+   'Turn {{ALGORITHM}} until REC QUANT is marked, then turn {{KNOB 1}} to OFF. (Needs SHRUB V2.77.)']}},
  {k:'quiz', q:'The sequencer is stopped and you press REC. What happens first?', opts:['It records immediately','A four-click count-in (IN 4 to IN 1), then recording','Nothing until you press PLAY','It clears the lane'], a:1, why:'From a stop you get a four-click count-in. While playing, recording starts at the next bar.'},
  {k:'do', text:'Press {{HOME}} so the knobs are CUTOFF, RES, A POS and B POS. Press {{REC}} while the riff loops and slowly turn {{KNOB 1}} (CUTOFF) from low to high. Press {{REC}} again to stop.', hl:['home','k1','rec'],
   expect:'The sweep repeats by itself every loop. That is the motion part of a motion sequencer.',

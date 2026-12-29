@@ -24,7 +24,7 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
 
 {id:'l12', title:'Make it groove', icon:'≋', xp:100, steps:[
  {k:'learn', title:'Sound and step edit', hl:['sel'], screen:{h:'DRUMS', sub:'SOUND view', labels:['TUNE','SNAP','FM-RING','DECAY']},
-  text:['Tap {{SEL}} on the drum page to switch the four knobs between **SOUND** (the selected drum\u2019s own settings) and **STEP EDIT** (STEP, VELO for loudness, CHANCE, TEMPO).',
+  text:['Tap {{SEL}} on the drum page to switch the four knobs between **SOUND** (the selected drum\u2019s own settings) and **STEP EDIT** (STEP, VELO for loudness, CHANCE, and NUDGE for timing).',
         'Each drum has four sound knobs. Kick: TRANS, PITCH, BEND, DECAY. Snare: TUNE, SNAP, FM-RING, DECAY. Hats: TUNE, METAL, TONE, DECAY.'],
   sc:[{k:'In STEP EDIT, turn {{KNOB 1}} one click past the last step',d:'STEP says ALL. VELO and CHANCE now change that drum\u2019s whole row.'}]},
  {k:'do', text:'Select the kick and turn its four knobs one at a time while the beat plays.', hl:['k1','k2','k3','k4','play'],
@@ -40,8 +40,11 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'do', text:'Hold {{SEL}} and tap a few hat steps to accent them.', hl:['sel','keys-white'],
   expect:'Those hits stand out. The hats start to groove instead of tick.'},
  {k:'quiz', q:'How do you hear what the beat sounds like without the kick?', opts:['Hold SEL + the kick\u2019s black key to mute it','Clear the pattern','Press OCT\u2212','Turn MASTER down'], a:0, why:'Muting a drum deletes nothing.'},
- {k:'do', text:'Nudge a drum. Press {{PLAY}}, then tap the black key for your snare or clap to select it. Hold {{SEL}} and press {{OCT+}} once and listen. Then hold {{SEL}} and press {{OCT\u2212}} once to put it back.', hl:['play','sel','octp','octm','keys-black'],
+ {k:'do', text:'Move a whole drum. Press {{PLAY}}, then tap the black key for your snare or clap to select it. Hold {{SEL}} and press {{OCT+}} once and listen. Then hold {{SEL}} and press {{OCT\u2212}} once to put it back.', hl:['play','sel','octp','octm','keys-black'],
   expect:'{{OCT+}} moves every hit of that drum one step later, and {{OCT\u2212}} one step earlier. A hit pushed off one end comes back at the other. The other drums stay put.'},
+ {k:'do', text:'Now move one hit by less than a step. Press {{SEL}} until the knobs say STEP, VELO, CHANCE and NUDGE. With your snare or clap selected, turn {{KNOB 1}} to STEP 5, then turn {{KNOB 4}} right to about +8 while the beat plays.', hl:['sel','k1','k4'], screen:{h:'DRUMS', sub:'STEP EDIT', labels:['STEP','VELO','CHANCE','NUDGE']},
+  expect:'That hit lands a touch late, which sounds relaxed. Left of OFF makes it early, which sounds urgent. OFF puts it back exactly on the step.',
+  tip:'No NUDGE on the screen? It arrived in SHRUB V2.77, so an older version shows TEMPO there instead.'},
  {k:'learn', title:'Clear a drum and start again', hl:['seq','octm','octp'],
   text:['Clearing works a little differently on the DRUMS page. Your other patterns always stay.',
         'On the SEQ page, both OCT buttons clear every lane instead, so check which page you\u2019re on first.'],
@@ -59,7 +62,7 @@ recap:['Hold SEQ + HOME = DRUMS; again = X0X / LIVE PADS','White keys = steps 1\
  {k:'learn', title:'Finger drumming', hl:['seq','home','rec'],
   text:['In **LIVE PADS** (Hold SEQ + HOME again) each key plays a drum. Press {{REC}} while the pattern runs and your hits are recorded, snapped to 1/16.']}
 ],
-recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + OCT\u2212 / OCT+ = move the selected drum one step earlier / later','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock','On DRUMS: SEQ + OCT+ clears the selected drum, SEQ + both OCT clears the pattern']},
+recap:['SEL on drum page: SOUND \u2194 STEP EDIT','Hold SEL + white key = accent; + black key = mute','Hold SEL + OCT\u2212 / OCT+ = move the selected drum one step earlier / later','STEP EDIT, KNOB 4 = NUDGE: one hit slightly early or late','Hold SEL + PRESETS = kits; hold a step + knobs = p-lock','On DRUMS: SEQ + OCT+ clears the selected drum, SEQ + both OCT clears the pattern']},
 
 {id:'l13', title:'A 303 bassline', icon:'∿', xp:100, steps:[
  {k:'learn', title:'A second synth for bass', hl:['seq','glo'],

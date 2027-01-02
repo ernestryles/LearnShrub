@@ -63,7 +63,7 @@ recap:['MASTER = volume','PRESETS browses; the sound loads when you stop turning
   sc:[{k:'With a key held, hold {{OCT+}}',d:'Pitch bend'},{k:'With a key held, hold {{OCT\u2212}}',d:'Mod wheel'},{k:'With no key held, press {{OCT\u2212}} or {{OCT+}}',d:'Move the whole keyboard down or up an octave'}]},
  {k:'quiz', q:'Does it matter how hard you press the keys?', opts:['Yes, harder is louder','No, every key plays at the same loudness'], a:1, why:'The keys always send velocity 100. Loudness comes from MASTER and the sound itself.'}
 ],
-recap:['Section button, press again for next part, SELECT for pages, K1\u2013K4 for values','ALGORITHM changes the type','Long list? Turn one click, then SEL shows it all','OCT\u2212 + OCT+ together = latch']},
+recap:['Section button, press again for next part, SELECT for pages, KNOB 1\u2013KNOB 4 for values','ALGORITHM changes the type','Long list? Turn one click, then SEL shows it all','OCT\u2212 + OCT+ together = latch']},
 
 {id:'l3', title:'Shape a sound', icon:'◐', xp:70, steps:[
  {k:'learn', title:'Four knobs that change the most', hl:['home','k1','k2','k3','k4'], screen:{h:'HOME', sub:'category · preset name', labels:['CUTOFF','RES','A POS','B POS']},
@@ -96,11 +96,11 @@ recap:['HOME knobs: CUTOFF, RES, A POS, B POS','Press HOME again for MACRO 1\u20
  {k:'do', text:'Load a favorite and change {{KNOB 1}} (CUTOFF) so it sounds different. Then press {{SAVE}}.', hl:['save','k1'],
   screen:{h:'SAVE', sub:'slot · name · category', labels:['SLOT','CURSOR','LETTER','CATEGORY']},
   expect:'The screen shows four steps: SLOT, CURSOR, LETTER and CATEGORY.'},
- {k:'order', q:'Put the saving steps in order.', items:['Press SAVE','K1: choose a slot (101 or higher)','K2 and K3: move the cursor and change letters to name it','K4: pick a category','Press SAVE again to confirm'], why:'The screen walks you through it. Pressing any other section button halfway cancels without saving.'},
+ {k:'order', q:'Put the saving steps in order.', items:['Press SAVE','{{KNOB 1}}: choose a slot (101 or higher)','{{KNOB 2}} and {{KNOB 3}}: move the cursor and change letters to name it','{{KNOB 4}}: pick a category','Press SAVE again to confirm'], why:'The screen walks you through it. Pressing any other section button halfway cancels without saving.'},
  {k:'do', text:'Save it to slot 101. Name it, pick a category, and press {{SAVE}} again.', hl:['save','k1','k2','k3','k4'],
   expect:'The screen confirms with SAVED. Turn PRESETS away and back to 101 and your version loads.'},
  {k:'quiz', q:'Where should you save your own work?', opts:['Slots 1\u2013100','Slots 101\u2013128','Any slot, factory sounds come back','Only slot 101'], a:1, why:'Slots 101\u2013128 are INIT. Saving over slots 1\u2013100 replaces factory presets.'},
  {k:'quiz', q:'What happens if you press another section button in the middle of saving?', opts:['It saves anyway','It cancels without saving','It deletes the preset','Nothing'], a:1, why:'Any other section button cancels the save.'}
 ],
-recap:['SAVE, then K1 slot, K2 cursor, K3 letter, K4 category, SAVE again','A preset holds sound, sequences and drums','Save to 101\u2013128']}
+recap:['SAVE, then KNOB 1 slot, KNOB 2 cursor, KNOB 3 letter, KNOB 4 category, SAVE again','A preset holds sound, sequences and drums','Save to 101\u2013128']}
 ]});

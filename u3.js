@@ -4,13 +4,13 @@ lessons:[
 {id:'l8', title:'Record a loop', icon:'●', xp:90, steps:[
  {k:'learn', title:'The motion sequencer', hl:['seq'], screen:{h:'SEQ 1', sub:'LANE 1 · 1 BAR · STOPPED', labels:['POINT','VALUE','TIME','TEMPO']},
   text:['The sequencer records what you play and loops it. It is a **motion sequencer**: it records knob movements too, so a filter sweep you perform once repeats on every loop.',
-        'Recordings live in **lanes**. A sequence has up to **eight lanes**, all looping together like tracks in a song. Each lane has its own length and a type: NOTES (one note at a time), POLY (chords) or BASS (the 303 voice).']},
+        'Recordings live in **lanes**. A sequence has up to **eight lanes**, all looping together like tracks in a song. Each lane has its own length and a type: NOTES (one note at a time), POLY (chords) or BASS (a separate bass synth you\u2019ll meet in the next unit).']},
  {k:'do', text:'Load an INIT slot (101\u2013128). Press {{SEQ}}. The screen shows SEQ 1, LANE 1, 1 BAR, STOPPED.', hl:['seq'],
   expect:'The big grid is lane 1. Lanes 2\u20138 are the thin rows underneath.'},
  {k:'tap', q:'Tap the button that starts recording.', ans:['rec'], why:'REC. PLAY starts and stops the loop.'},
  {k:'do', text:'Press {{PLAY}}, then {{REC}}. Recording starts at the next bar. Play a simple four-note riff.', hl:['play','rec','keys'],
   expect:'When the bar loops, you hear your riff played back by itself.',
-  tip:{q:'My notes moved a little. Why?', intro:'SHRUB tidies your timing by moving each note to the nearest 1/16 step, so you don\u2019t have to play perfectly. To keep notes exactly where you played them:', l:[
+  tip:{q:'My notes moved a little. Why?', intro:'SHRUB tidies your timing by moving each note to the nearest 1/16 step (a bar has sixteen), so you don\u2019t have to play perfectly. To keep notes exactly where you played them:', l:[
    'Press {{GLO}} until the screen says GLOBAL.',
    'Turn {{SELECT}} until you\u2019re on the KEYS page.',
    'Turn {{ALGORITHM}} until REC QUANT is marked, then turn {{KNOB 1}} to OFF. (Needs SHRUB V2.77.)']}},
@@ -30,9 +30,9 @@ recap:['SEQ, PLAY, REC; count-in from stop, next bar while playing','Knob moves 
 
 {id:'l9', title:'Fix and clear', icon:'✎', xp:80, steps:[
  {k:'learn', title:'Edit one note, not the whole take', hl:['seq'], screen:{h:'SEQ 1', sub:'LANE 1 · edit view', labels:['POINT','VALUE','TIME','LENGTH']},
-  text:['Press {{SEQ}} again on a lane that has notes and you see its recorded points. **K1 POINT** steps through them. **K2 VALUE** changes the selected note. **K3 TIME** moves it. **K4 LENGTH** changes how long it holds.',
+  text:['Press {{SEQ}} again on a lane that has notes and you see its recorded points. {{KNOB 1}} **POINT** steps through them. {{KNOB 2}} **VALUE** changes the selected note. {{KNOB 3}} **TIME** moves it. {{KNOB 4}} **LENGTH** changes how long it holds.',
         'This is how you fix one wrong note without re-recording.']},
- {k:'tap', q:'Which knob moves the selected note in time?', ans:['k3'], why:'K3 TIME. K1 selects the point, K2 changes its value, K4 changes its length.'},
+ {k:'tap', q:'Which knob moves the selected note in time?', ans:['k3'], why:'{{KNOB 3}} TIME. {{KNOB 1}} selects the point, {{KNOB 2}} changes its value, {{KNOB 4}} changes its length.'},
  {k:'do', text:'On the lane you recorded, press {{SEQ}} again. Turn {{KNOB 1}} to step through the points and {{KNOB 2}} to change one note.', hl:['seq','k1','k2'],
   expect:'You hear the changed note on the next loop.'},
  {k:'learn', title:'Every note at once', hl:['seq','k1','select'], screen:{h:'SEQ 1', sub:'LANE 1 \u00b7 POINT ALL', labels:['POINT','NOTE','TIME','LENGTH']},
@@ -51,7 +51,7 @@ recap:['SEQ, PLAY, REC; count-in from stop, next bar while playing','Knob moves 
   sc:[{k:'Hold {{SEQ}} + turn {{KNOB 2}}',d:'Steps through all three lane types: NOTES, POLY and BASS.'}]},
  {k:'quiz', q:'You want to record chords. Which lane type do you set first?', opts:['POLY','NOTES','BASS','They are all the same'], a:0, why:'A POLY lane holds whole chords. A NOTES lane plays one note at a time.'}
 ],
-recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ + OCT\u2212 / OCT+ / both = delete point / clear lane / clear all','SEQ + ENV toggles NOTES and POLY']},
+recap:['SEQ again = edit view: KNOB 1 point, KNOB 2 value, KNOB 3 time, KNOB 4 length','Hold SEQ + OCT\u2212 / OCT+ / both = delete point / clear lane / clear all','SEQ + ENV toggles NOTES and POLY']},
 
 {id:'l10', title:'Step entry', icon:'▤', xp:90, steps:[
  {k:'learn', title:'Place notes one at a time', hl:['seq','rec'], screen:{h:'STEP', sub:'step entry', labels:['CURSOR','STEP','GATE','TEMPO']},
@@ -62,12 +62,11 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
   tip:'No STEP on the screen? The sequencer may still be playing, and then the same buttons record one loop instead. Press {{PLAY}} to stop it and try again.'},
  {k:'do', text:'Press a key to place a note. Turn {{KNOB 1}} (CURSOR) to skip a step or two, then place another.', hl:['keys','k1'],
   expect:'The cursor moves to the next step when you let go. Moving forward leaves a rest, which is silence. Rests are where the groove comes from.'},
- {k:'quiz', q:'How do you leave a gap (a rest) in step entry?', opts:['Press REC','Move the cursor forward with K1 CURSOR','Press OCT\u2212','Turn K2'], a:1, why:'CURSOR moves without placing a note. Moving back lets you redo a step.'},
+ {k:'quiz', q:'How do you leave a gap (a rest) in step entry?', opts:['Press REC','Move the cursor forward with KNOB 1 CURSOR','Press OCT\u2212','Turn KNOB 2'], a:1, why:'CURSOR moves without placing a note. Moving back lets you redo a step.'},
  {k:'learn', title:'Step size and gate', hl:['k2','k3','k4'],
-  text:['**K2 STEP** is the size of each step, from 1/32 up to a whole bar. **K3 GATE** is how long each note holds, 10\u2013100%: short is plucky and bouncy, long is smooth and joined up. **K4 TEMPO** is song speed.',
+  text:['{{KNOB 2}} **STEP** is the size of each step, from 1/32 up to a whole bar. {{KNOB 3}} **GATE** is how long each note holds, 10\u2013100%: short is plucky and bouncy, long is smooth and joined up. {{KNOB 4}} **TEMPO** is song speed.',
         'Press REC, PLAY or leave the page to finish.']},
- {k:'do', text:'Place a few notes with GATE low, then a few with GATE high. Press {{PLAY}}.', hl:['k3','play'],
-  expect:'Short notes bounce, long notes slide into each other.'},
+ {k:'do', text:'Start step entry again: hold {{SEQ}} and press {{REC}}. Turn {{KNOB 3}} (GATE) left and place four notes. Turn {{KNOB 3}} right and place four more. Press {{PLAY}} to finish, then {{PLAY}} again if it isn\u2019t playing.', hl:['seq','rec','k3','play'], expect:'The short notes bounce, and the long ones run into each other.'},
  {k:'learn', title:'Swing and mute', hl:['seq','k1','fx'],
   text:['**Swing** pushes every other step later for a shuffle. 50% is straight and 75% is the most.',
         '**Mute** silences the lane you\u2019re on. Nothing is deleted.'],
@@ -77,8 +76,8 @@ recap:['SEQ again = edit view: K1 point, K2 value, K3 time, K4 length','Hold SEQ
   text:['**Transpose** shifts everything in the sequence up or down. The keys stop playing notes: each one moves the sequence by its distance from the middle F, and the middle F puts it back.',
         'It takes hold at each lane\u2019s next note, so you can play a chord progression under a running pattern with one finger.'],
   sc:[{k:'Hold {{SEQ}} + press {{SEL}}',d:'Transpose. Press {{SEQ}} to go back; the shift stays on.'},{k:'While transposing, turn {{ALGORITHM}}',d:'Write the shift into the notes for good'}]},
- {k:'learn', title:'Slides between notes', hl:['glo'],
-  text:['For bassline slides press {{GLO}} until the screen says VOICING. Turn **MONO** on, **LEGATO** on, raise **GLIDE** and switch **ALWAYS** on. Overlapping notes now slide into each other. Set GLIDE to zero to switch it off.']}
+ {k:'do', text:'Make notes slide. Press {{GLO}} until the screen says VOICING. Turn {{KNOB 1}} until it says MONO, turn {{KNOB 2}} (LEGATO) on, raise {{KNOB 3}} (GLIDE) a little and turn {{KNOB 4}} (ALWAYS) on. Play your loop.', hl:['glo','k1','k2','k3','k4'], screen:{h:'VOICING', sub:'page 1', labels:['MONO','LEGATO','GLIDE','ALWAYS']},
+  expect:'The pitch slides from each note to the next, which suits basslines. To go back, turn {{KNOB 3}} to zero and {{KNOB 1}} to POLY.'}
 ],
-recap:['Hold SEQ + REC (stopped) = step entry','K1 CURSOR, K2 STEP, K3 GATE, K4 TEMPO','SEQ + K1 swing, SEQ + FX mute, SEQ + SEL transpose (ALGORITHM commits)']}
+recap:['Hold SEQ + REC (stopped) = step entry','KNOB 1 CURSOR, KNOB 2 STEP, KNOB 3 GATE, KNOB 4 TEMPO','SEQ + KNOB 1 swing, SEQ + FX mute, SEQ + SEL transpose (ALGORITHM commits)']}
 ]});

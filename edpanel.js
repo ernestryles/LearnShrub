@@ -113,7 +113,7 @@ function seq(o){
     s+=el('lanes lane'+(i+1),box(14,199+i*30.3,166,27.5,(o.cur||1)===i+1?'eon':'e2',3)+txt(24,218+i*30.3,i+1,'sm')+txt(46,218+i*30.3,n,'sm '+(e?'dimt':n==='CUTOFF'?'blue':'grn')));
   }
   var cur=lanes[(o.cur||1)-1]||'EMPTY';
-  s+=btn(186,199,104,30,cur+' \u25BE','lanemenu')+btn(296,199,72,30,'1 BAR','lanelen')+btn(374,199,68,30,'POLY','poly',cur==='POLY'?'grn':'')+btn(448,199,74,30,'CLEAR','lclear');
+  s+=btn(186,199,104,30,cur+' \u25BE','lanemenu')+btn(296,199,72,30,'1 BAR','lanelen')+btn(374,199,74,30,'CLEAR','lclear');
   var x0=228,y0=234,rw=758,rh=206,g='';
   g+=box(186,y0,800,rh,'escr2',4);
   if(cur==='NOTES'||cur==='POLY'){
@@ -125,6 +125,8 @@ function seq(o){
     g+='<path class="efon" d="M228 438 L228 400 L416 270 L605 390 L794 256 L984 400 V438 Z"/>'+[[228,400],[416,270],[605,390],[794,256]].map(function(p){return '<circle class="edot" cx="'+p[0]+'" cy="'+p[1]+'" r="7"/>'}).join('');
   } else g+=txt(586,342,'Lane is empty: double-click for NOTES','mid dimt');
   s+=el('roll',g);
+  /* the lane type menu (NOTES, POLY, BASS, PERF since V2.92) */
+  if(o.lanemenu)s+=rect(184,231,150,148,'emenu',5)+['NOTES','POLY','BASS','PERF'].map(function(n,i){return el('m-'+n.toLowerCase(),box(190,236+i*35,138,32,'e2',4)+txt(204,257+i*35,n,n===cur?'grn':''))}).join('');
   return s;
 }
 function library(o){
@@ -151,9 +153,9 @@ function connect(){
     [[704,186],[732,186],[704,226],[732,226],[894,186],[916,186],[938,186],[960,186]].map(function(p){return '<circle class="ek" cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>'}).join('')+[0,1,2,3].map(function(i){return rect(884+i*22,214,18,14,'e2',3)+rect(884+i*22,236,18,14,'e2',3)}).join('')+k+txt(829,432,'FM-1','mid'));
   return s;
 }
-var MENU=[['Init Preset','m-init'],['Open Patch\u2026','m-open'],['Save to FM-1 User Presets\u2026','m-fm1'],['Save Patch to Disk (.shrub)\u2026','m-disk'],['Share This Preset\u2026','m-share'],['Update FM-1 Firmware\u2026','m-update']];
+var MENU=[['Init Preset','m-init'],['TTS Preset\u2026','m-tts'],['Open Patch\u2026','m-open'],['Save to FM-1 User Presets\u2026','m-fm1'],['Save Patch to Disk (.shrub)\u2026','m-disk'],['Share This Preset\u2026','m-share'],['Update FM-1 Firmware\u2026','m-update']];
 function menu(){
-  return '<rect class="emenu" x="668" y="46" width="320" height="268" rx="6"/>'+MENU.map(function(m,i){return el('filemenu '+m[1],box(676,54+i*43,304,38,'e2',4)+txt(690,79+i*43,m[0],''))}).join('');
+  return '<rect class="emenu" x="668" y="46" width="320" height="311" rx="6"/>'+MENU.map(function(m,i){return el('filemenu '+m[1],box(676,54+i*43,304,38,'e2',4)+txt(690,79+i*43,m[0],''))}).join('');
 }
 var VIEW={osc:osc,fx:fx,drums:drums,seq:seq,library:library};
 function build(o){

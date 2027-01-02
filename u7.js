@@ -7,7 +7,8 @@ lessons:[
   text:['The **SHRUB editor** is a free web page that lays out what your FM-1 keeps behind buttons and pages, so you can see it all at once and change it with a mouse.',
         'It makes sound by itself, so you can do this lesson without your FM-1 plugged in. Keep these lessons open on your phone and use the editor on a computer.']},
  {k:'do', text:'On your computer, open **Chrome** or **Edge** and go to **shrub.audio/editor**. Then click a key on the piano at the bottom.', ed:{v:'osc'}, hl:['piano'], expect:'A note from your computer\u2019s speakers.',
-  tip:{q:'No sound?', l:[
+  tip:{q:'No piano, or no sound?', l:[
+   'If there\u2019s no piano at the bottom, click {{KEYS}} near the top right.',
    'Look near the top right for the button that says Browser sound. If it says off, click it.',
    'Next to that button is a slider marked MON, the editor\u2019s own volume. Drag it to the right.',
    'Turn up the computer itself, and check it isn\u2019t playing to headphones or another speaker.']}},
@@ -31,7 +32,7 @@ recap:['shrub.audio/editor in Chrome or Edge','Play with A S D F, octave with Z 
 {id:'l25', title:'Connect your FM-1', icon:'\u21C4', xp:80, steps:[
  {k:'learn', title:'One sound, two places', ed:{v:'connect'}, hl:['laptop','cable','fm1'],
   text:['When your FM-1 is connected, both show the same sound. Change something on either one and the other follows.',
-        'You need a USB cable that carries data (some only charge), and **Chrome** or **Edge** on a computer. Safari and Firefox can\u2019t talk to the FM-1.']},
+        'You need a USB cable that carries data (some only charge), and **Chrome** or **Edge** on a computer. Safari can\u2019t talk to the FM-1.']},
  {k:'do', tag:'ON YOUR DESK', text:'Connect the FM-1 to your computer with the USB cable and turn it on. Close any other music program, and any other tab that has the editor open.', ed:{v:'connect'}, hl:['cable','fm1'], expect:'The FM-1 starts up as usual.',
   tip:'Connecting brings the FM-1\u2019s current sound into the editor. If you made something in the editor you want to keep, click {{File \u25BE}}, then {{Save Patch to Disk}} first.'},
  {k:'do', text:'In the editor, click {{Connect FM-1/SMK}} at the top right. When the browser asks about MIDI devices, click {{Allow}}.', ed:{v:'osc'}, hl:['connect'], expect:'The editor shows the sound your FM-1 is on. The computer goes quiet, because you now hear the FM-1 itself.',
@@ -66,6 +67,8 @@ recap:['USB cable, Chrome or Edge, then Connect FM-1/SMK and Allow','Changes go 
  {k:'do', text:'A CUTOFF row has appeared under the LFO\u2019s graph. Drag its slider, then drag the **RATE** knob beside the graph.', ed:{v:'osc',name:'INIT *',filt:true,cut:true,lfo:true}, hl:['depth','rate'], expect:'The slider sets how far the sound moves. RATE sets how fast.',
   sc:[{k:'Hold {{Alt}} ({{Option}} on a Mac) + drag the CUTOFF knob',d:'Changes how far the LFO moves it, without the slider.'}]},
  {k:'do', text:'Click the {{FX}} tab. In the RACK on the left, click the round light next to **DELAY**.', ed:{v:'fx',name:'INIT *',on:['DELAY']}, hl:['fxl-delay','tab-fx'], expect:'The light turns purple and the sound starts to echo. Click {{LATCH}} again when you want the note to stop.'},
+ {k:'do', text:'One for fun: make a sound that talks. Click {{File \u25BE}}, then **TTS Preset**. Type a word or two and click {{Preview}}. If you like it, click {{Create Preset}} and play a key.', ed:{v:'osc',menu:true,name:'INIT *'}, hl:['file','m-tts'], expect:'The synth says your words each time you press a key.',
+  tip:'Create Preset replaces the sound you have open. To keep that one, save it first: File, then Save Patch to Disk.'},
  {k:'tap', q:'Which tab did you drag to make CUTOFF move by itself?', ed:{v:'osc',name:'INIT *',filt:true,cut:true,lfo:true,z:[348,80,512,366]}, ans:['lfo1'], why:'Drag LFO 1 onto a knob and the LFO turns that knob for you.'},
  {k:'quiz', q:'You start from Init Preset and drag CUTOFF, but nothing changes. What\u2019s the likely reason?', opts:['No letter is lit under the filter graph','The delay is off','The sound isn\u2019t saved','LATCH is off'], a:0, why:'On a new sound in the editor, nothing goes through the filter until you click A, B, N or S.'}
 ],
@@ -97,14 +100,16 @@ recap:['Click a box = add or remove a hit; Shift-click = louder','Click a step, 
  {k:'do', text:'Double-click in the grid to add a note. Add three or four more, moving to the right. Press the {{space bar}}.', ed:{v:'seq',lanes:['NOTES'],notes:[[0,0],[4,3],[8,7],[12,5]]}, hl:['roll'], expect:'Your notes loop. Left to right is time, and higher up is a higher note.',
   tip:'Drag a note to move it, or drag its right end to make it longer. Double-click a note to remove it.',
   sc:[{k:'Click a note, then press {{\u2191}} or {{\u2193}}',d:'Moves it up or down one note. Hold {{Shift}} as well to jump an octave.'}]},
- {k:'do', text:'For chords, click {{POLY}} above the grid. Then double-click two boxes directly above your first note.', ed:{v:'seq',lanes:['POLY'],notes:[[0,0],[0,4],[0,7],[4,3],[8,7],[12,5]]}, hl:['poly','roll'], expect:'The stacked notes play together as a chord.',
+ {k:'do', text:'Now get the lane ready for chords. Click {{NOTES \u25BE}} above the grid and choose **POLY**.', ed:{v:'seq',lanes:['NOTES'],lanemenu:true,notes:[[0,0],[4,3],[8,7],[12,5]]}, hl:['lanemenu','m-poly'], expect:'The button and the lane both say POLY.',
+  sc:[{k:'{{Shift}} + {{N}}',d:'Switches the lane between NOTES and POLY'}]},
+ {k:'do', text:'Double-click two boxes directly above your first note.', ed:{v:'seq',lanes:['POLY'],notes:[[0,0],[0,4],[0,7],[4,3],[8,7],[12,5]]}, hl:['roll'], expect:'The stacked notes play together as a chord.',
   tip:'If you still hear one note at a time, the sound itself may be set to MONO. Click the {{OSC}} tab and look at the VOICING box on the right. If MONO is lit, click it.'},
  {k:'do', text:'Now draw a knob movement. Click lane **2**, click {{EMPTY \u25BE}} above the grid, point to FILTER and choose CUTOFF.', ed:{v:'seq',cur:2,lanes:['POLY','EMPTY']}, hl:['lane2','lanemenu'], expect:'Lane 2 says CUTOFF, and a flat line runs across the grid.'},
  {k:'do', text:'Click on the line to add a few points, then drag them up and down. Press the {{space bar}}.', ed:{v:'seq',cur:2,lanes:['POLY','CUTOFF']}, hl:['roll'], expect:'The filter follows your line every time the loop comes round.',
   tip:'If you see the line move but hear no change, the filter may be off for this sound. Click the {{OSC}} tab and make sure the letter {{A}} is lit under the filter graph.'},
  {k:'do', text:'You can play notes in, too. Click an empty lane, then {{\u25CF REC}} at the top. Wait while it counts **IN 4** down to **IN 1**, then play a few letter keys. Click {{\u25CF REC}} again when you\u2019re done.', ed:{v:'seq',cur:3,count:'IN 4',lanes:['POLY','CUTOFF','EMPTY']}, hl:['srec','lane3','count'], expect:'Your notes appear in the lane and keep looping after you stop recording.',
   sc:[{k:'During the count, click {{\u25B6\uFE0E PLAY}}',d:'Skips the rest of the count and records right away'},{k:'During the count, click {{\u25CF REC}}',d:'Cancels'}]},
- {k:'quiz', q:'Why click POLY on a notes lane?', opts:['To make it louder','To let notes stack into chords','To add a second lane','To double its length'], a:1, why:'A POLY lane can hold several notes at the same moment.'}
+ {k:'quiz', q:'Why change a lane from NOTES to POLY?', opts:['To make it louder','To let notes stack into chords','To add a second lane','To double its length'], a:1, why:'A POLY lane can hold several notes at the same moment.'}
 ],
 recap:['Double-click an empty lane = notes','Double-click the grid = add or remove a note','POLY = chords in one lane','Lane menu > FILTER > CUTOFF, then click to add points','REC counts in one bar, then records what you play']},
 

@@ -2,7 +2,7 @@
 id:'u2', title:'Play smarter', blurb:'Scales, one-finger chords, the arpeggiator', color:'b',
 lessons:[
 {id:'l5', title:'Stay in key', icon:'♯', xp:60, steps:[
- {k:'learn', title:'Make wrong notes hard to play', hl:['sel'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','']},
+ {k:'learn', title:'Make wrong notes hard to play', hl:['sel'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','RETRIG']},
   text:['Tell SHRUB your **KEY** (the root note) and **SCALE** (51 to choose from) and it can keep you inside them. That helps when you are writing parts rather than performing.',
         'The button is printed **SEL** on the panel, short for scale. It is not the same as the {{SELECT}} knob.']},
  {k:'tap', q:'Tap the button that opens the scale settings.', ans:['sel'], why:'SEL, the second button on the top row.'},
@@ -21,7 +21,7 @@ lessons:[
 recap:['SEL page 1: KEY, SCALE, CHORD','SEL page 2: OUT OF KEY (CORRECT, MUTE, THRU), KEYS LIT, ARP+SCALE']},
 
 {id:'l6', title:'Chords with one finger', icon:'♬', xp:80, steps:[
- {k:'learn', title:'Chord mode', hl:['sel','keys'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','']},
+ {k:'learn', title:'Chord mode', hl:['sel','keys'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','RETRIG']},
   text:['Turn CHORD on and the keys change job. The **white keys become the steps of your scale**, and each one plays the chord built on that step. The **black keys pick the chord type**.',
         'The key labelled **C** is always step 1, the root chord of your KEY. With KEY set to A minor, the C key plays **Am**, not C.']},
  {k:'do', text:'Press {{SEL}}. Set KEY to A, SCALE to a minor scale and {{KNOB 3}} (CHORD) to TRIAD.', hl:['sel','k1','k2','k3'],
@@ -40,9 +40,19 @@ recap:['SEL page 1: KEY, SCALE, CHORD','SEL page 2: OUT OF KEY (CORRECT, MUTE, T
         'Pick one and every white key plays that type. With KEY off (\u2013\u2013), chords are built in C.']},
  {k:'do', text:'Press the **fourth black key from the left** (7TH). Then replay C, A, E, B.', hl:['b4','n:C','n:A','n:E','n:B'],
   expect:'Same progression, jazzier, four notes per chord. Try the fifth black key (9TH) and the sixth (SUS2) as well.'},
- {k:'quiz', q:'What does the chord type control?', opts:['Which scale you are in','How many notes each chord has and how it is voiced','The tempo','Which sound loads'], a:1, why:'ROOT is one note, TRIAD three, 7TH four, and so on.'}
+ {k:'quiz', q:'What does the chord type control?', opts:['Which scale you are in','How many notes each chord has and how it is voiced','The tempo','Which sound loads'], a:1, why:'ROOT is one note, TRIAD three, 7TH four, and so on.'},
+ {k:'learn', title:'Two-handed chords: SHIFT', hl:['w1','w2','w3','w4','b1','b2','b3'],
+  text:['**SHIFT** is another way to play chords. Your left hand holds one of the seven lowest keys to pick the type. Your right hand plays the chord from any key above them, or single notes when nothing is held.'],
+  sc:[{k:'Hold black key 1, 2 or 3',d:'Diminished (tense), minor (sad) or major (bright)'},{k:'Hold white key 1, 2, 3 or 4 as well',d:'Adds an extra note: 6, 7, major 7 or 9'}]},
+ {k:'do', text:'Press {{SEL}} and turn {{KNOB 3}} right, past OCTAVE, until CHORD says **SHIFT**. Hold **black key 2** and press the **A** in the upper part. Then hold **black key 3** and press **F**, **C** and **G**.', hl:['sel','k3','b2','b3','w10','w8','w12','w9'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','RETRIG']},
+  expect:'Am, F, C, G again. This time the key you press is the name of the chord.',
+  tip:'No SHIFT after OCTAVE? It arrived in SHRUB V2.88.'},
+ {k:'do', text:'Turn {{KNOB 4}} (RETRIG) to **FOLLOW**. Hold black key 2 and the A. Keep holding A while you swap from black key 2 to black key 3.', hl:['sel','k4','b2','b3','w10'], screen:{h:'SCALE', sub:'SEL page 1', labels:['KEY','SCALE','CHORD','RETRIG']},
+  expect:'The chord you\u2019re holding turns from minor to major, and only the note that changed moves. Set to OFF, a held chord stays as it was. Set to RETRIG, the whole chord plays again.',
+  tip:'To go back to one-finger chords, turn {{KNOB 3}} to TRIAD. For normal single notes, turn it to OFF.'},
+ {k:'tap', q:'CHORD says SHIFT. Tap the key you hold to make a chord **minor**.', ans:['b2'], why:'Black key 2 is minor. Key 3, to its right, is major, and key 1 is diminished.'}
 ],
-recap:['White keys = scale steps, C = step 1','Black keys = chord type','A minor: C, A, E, B = Am, F, C, G']},
+recap:['White keys = scale steps, C = step 1','Black keys = chord type','A minor: C, A, E, B = Am, F, C, G','CHORD on SHIFT: left hand holds the type (black 2 minor, black 3 major), right hand plays the note','RETRIG: what a held chord does when you change its type']},
 
 {id:'l7', title:'The arpeggiator', icon:'↗', xp:80, steps:[
  {k:'learn', title:'One note after another', hl:['arp'], screen:{h:'ARP', sub:'ARP OFF', labels:['RATE','GATE','OCTAVES','CHANCE']},

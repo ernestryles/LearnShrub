@@ -21,6 +21,14 @@ window.KEYS=[
  {k:'On HOME, press {{HOME}} again',d:'Switch the knobs to MACRO 1\u20134, or back'},
  {k:'Press {{SAVE}} twice',d:'Save. Any other section button leaves without saving'}
 ]},
+{t:'Chords',l:[
+ {k:'On the SEL page, turn {{KNOB 3}}',d:'CHORD: OFF, a chord type for one-finger chords, or SHIFT'},
+ {k:'With a chord type on, press a black key',d:'ROOT, 3RD, TRIAD, 7TH, 9TH, SUS2, SUS4, 6TH, POWER, OPEN, OCTAVE'},
+ {k:'On SHIFT, hold black key 1, 2 or 3',d:'Diminished, minor or major'},
+ {k:'On SHIFT, hold two of those',d:'1 and 2: SUS2. 2 and 3: SUS4. 1 and 3: augmented'},
+ {k:'On SHIFT, hold white key 1, 2, 3 or 4',d:'Add a 6, 7, major 7 or 9'},
+ {k:'On the SEL page, turn {{KNOB 4}}',d:'RETRIG: held chords stay (OFF), change smoothly (FOLLOW) or play again (RETRIG)'}
+]},
 {t:'ARP',l:[
  {k:'On the ARP page, turn {{ALGORITHM}}',d:'Pick the pattern (MODE)'},
  {k:'While MODE is showing, press {{SEL}}',d:'Show all the arp patterns as a list'},
@@ -96,7 +104,8 @@ window.KEYS=[
 ]},
 {t:'GLOBAL',l:[
  {k:'With TEMPO marked, tap the highest white key',d:'Tap tempo. Three taps or more'},
- {k:'On the INIT page, turn a knob right twice',d:'INIT PRESET, BASS, DRUMS or ALL: start that part again from empty'}
+ {k:'On the INIT page, turn a knob right twice',d:'INIT PRESET, BASS, DRUMS or ALL: start that part again from empty'},
+ {k:'Hold {{GLO}} + press {{EDIT}} twice',d:'INIT ALL: empties the sound, bass, drums, sequences and song you\u2019re working on'}
 ]},
 {t:'Shrub tree',l:[
  {k:'Turn {{SELECT}}',d:'Left: random sound. Right: mix of six presets'},
@@ -106,13 +115,17 @@ window.KEYS=[
  {k:'Hold {{SEQ}} + press a key',d:'Pick a sequence or drum pattern'}
 ]},
 {t:'Performance Mode',l:[
- {k:'Hold {{GLO}} + press {{FX}}',d:'Open it from any page. {{FX}} or {{GLO}} leaves'},
+ {k:'Hold {{GLO}} + press {{FX}}',d:'Open it from any page. {{GLO}} leaves'},
  {k:'Hold white keys 1\u20134, 5\u20138 or 9\u201312',d:'Repeat the synth, the drums or the bass: 1/4, 1/8, 1/16, 1/32'},
  {k:'Hold white keys 13\u201316',d:'\u22122, \u22121, +1 or +2 octaves, except the drums'},
  {k:'Hold black keys 1 and 2',d:'Bend the pitch down or up an octave'},
  {k:'Hold black key 3',d:'Riser over 8 bars'},
- {k:'Hold black keys 4 and 5',d:'Repeat the whole track, 1/8 or 1/16'},
- {k:'Tap black keys 6\u20138 and 9\u201311',d:'Jump back, or forward, by up to a bar'},
+ {k:'Hold black keys 4\u201311',d:'Repeat the whole track: 1 bar, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64, 1/128'},
+ {k:'Hold {{OCT+}} + press black keys 6\u20138 or 9\u201311',d:'Jump back, or forward, by up to a bar'},
+ {k:'Hold {{FX}} + press one of the 8 lowest keys',d:'Mute or unmute lane 1\u20138'},
+ {k:'Hold {{FX}} + press one of the 12 highest keys',d:'Mute or unmute a drum'},
+ {k:'Tap {{FX}}',d:'Leave the keys on mutes, or go back'},
+ {k:'Press {{SEQ}} and {{FX}} together',d:'Repeat single lanes: each four white keys are lanes 1\u20134, black keys are lanes 5\u20137. {{SEQ}} or {{FX}} goes back'},
  {k:'Hold {{HOME}}',d:'Pitch dives an octave on every beat'},
  {k:'Hold {{SAVE}}',d:'Pitch sinks two octaves over 8 bars'},
  {k:'Hold {{ARP}}',d:'Tape stop on beat 4'},
@@ -120,7 +133,7 @@ window.KEYS=[
  {k:'Hold {{ENV}} or {{LFO}}',d:'Repeat the whole track every three steps, or three times per beat. With a repeat key held, changes that repeat'},
  {k:'Hold {{EDIT}}',d:'Three steps per beat instead of four'},
  {k:'Hold {{OCT\u2212}}',d:'1/8 stutter'},
- {k:'Press {{OCT+}}',d:'Cancel every effect'},
+ {k:'Tap {{OCT+}} by itself',d:'Cancel every effect'},
  {k:'Press {{OCT\u2212}} and {{OCT+}} together',d:'Latch the effects'},
  {k:'Turn {{KNOB 1}}\u2013{{KNOB 4}}',d:'MACRO 1\u20134'},
  {k:'Turn {{PRESETS}}',d:'Change the sound without leaving'},
@@ -145,6 +158,8 @@ window.KEYS=[
  {k:'Click a drum step, then {{1}}\u2013{{9}}',d:'Repeat it every 1\u20139 steps'},
  {k:'{{Shift}} + click or drag drum steps',d:'Accents'},
  {k:'Click a drum\u2019s name, then {{\u2190}} or {{\u2192}}',d:'Move its steps. Add {{Shift}} for all twelve drums'},
+ {k:'{{Shift}} + {{N}} on a notes lane',d:'Switch between NOTES and POLY'},
+ {k:'Click {{KEYS}}',d:'Show or hide the piano'},
  {k:'Click a note, then {{\u2191}} or {{\u2193}}',d:'Move it. Add {{Shift}} for an octave'},
  {k:'{{Alt}} + drag a LIBRARY slot',d:'Copy the sound'}
 ]}

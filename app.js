@@ -7,7 +7,8 @@ var FIXES=[
   'Volume: turn {{MASTER}} (top-left knob) to the right while holding a key',
   'Headphone jack: anything plugged in switches the built-in speaker off. Unplug it, or listen through it',
   'This sound: turn {{PRESETS}} one click, wait a second and try again. If the new sound works, the old one was just quiet or silent',
-  'Speaker switched off: press {{GLO}} until the screen says GLOBAL. Turn {{SELECT}} until the page is PORTS. Turn {{ALGORITHM}} to mark USB LEVEL. If it says SPK OFF, turn {{KNOB 1}} to MASTER']},
+  'Speaker switched off: press {{GLO}} until the screen says GLOBAL. Turn {{SELECT}} until the page is PORTS. Turn {{ALGORITHM}} to mark USB LEVEL. If it says SPK OFF, turn {{KNOB 1}} to MASTER',
+  'LOCAL OFF appears when you switch the FM-1 on: its keys are disconnected from its own sound. Press {{GLO}} until the screen says GLOBAL. Turn {{SELECT}} until the page is KEYS. Turn {{ALGORITHM}} to mark LOCAL, then turn {{KNOB 1}} to ON']},
  {t:'One sound is much too quiet',l:[
   'Press {{GLO}} until the screen says GLOBAL. On the first page, PLAY, turn {{ALGORITHM}} to mark LEVEL, then turn {{KNOB 1}} up',
   'To keep it, press {{SAVE}}, check the slot, and press {{SAVE}} again']},
@@ -15,6 +16,7 @@ var FIXES=[
   'A scale is on and is muting the other keys. Press {{SEL}}, turn {{SELECT}} to page 2, then turn {{KNOB 1}} until OUT OF KEY says CORRECT or THRU']},
  {t:'Chords only play one note',l:[
   'Press {{SEL}} and find CHORD on the screen. If it says OFF or ROOT, turn {{KNOB 3}} to TRIAD. Sounds can bring their own chord setting, so this can change when you change preset',
+  'If CHORD says SHIFT, you only get a chord while you hold one of the seven lowest keys. For one-finger chords, turn {{KNOB 3}} to TRIAD',
   'Press {{GLO}} until the screen says VOICING. Under MONO it should say POLY. If it doesn\u2019t, turn {{KNOB 1}} until it does',
   'If VOICING says POLY, 1 NOTE, the sound uses too many voices. Press {{EDIT}} for OSC A, turn {{SELECT}} to page 2 and lower VOICES with {{KNOB 1}}. Press {{EDIT}} again and repeat for OSC B']},
  {t:'Big chords drop notes',l:[
@@ -127,7 +129,7 @@ function keyRow(r){return'<div class="krow"><b>'+fmt(r.k)+'</b><span>'+fmt(r.d)+
 function renderPath(){
   top0();
   var doneN=LESSONS.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.80</p></div></div>'+
+  var h='<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" width="40" height="40" alt=""><div><h1>Learn Shrub</h1><p>SHRUB firmware V2.95</p></div></div>'+
    '<div class="chips">'+sndBtn()+'<span class="chip" title="Day streak">\u25B2 '+liveStreak()+' day'+(liveStreak()===1?'':'s')+'</span><span class="chip" title="Experience points">'+S.xp+' XP</span></div></div>'+
    '<nav class="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='learn')+'" data-a="tab" data-v="learn">Lessons</button><button role="tab" aria-selected="'+(tab==='cheat')+'" data-a="tab" data-v="cheat">Cheat sheet</button></nav>';
   if(tab==='learn'){
